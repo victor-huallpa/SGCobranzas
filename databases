@@ -1,0 +1,63 @@
+CREATE TABLE Personas (
+    IdPersona INT AUTO_INCREMENT PRIMARY KEY,
+    Nombres VARCHAR(100),
+    Apellidos VARCHAR(100),
+    DNI int(8),
+    Celular VARCHAR(20),
+    Correo VARCHAR(100)
+);
+INSERT INTO Personas (Nombres, Apellidos, DNI, Celular, Correo) VALUES ('victor', 'huallpa huahuacondori', 61964479, '+51 915334671', 'huallpa@gmail.com');
+
+CREATE TABLE Usuarios (
+    IdPersona INT PRIMARY KEY,
+    NombreUsuario VARCHAR(50) NOT NULL,
+    Contraseña VARCHAR(50) NOT NULL,
+    FechaCreacion DATE,
+    FOREIGN KEY (IdPersona) REFERENCES Personas(IdPersona)
+);
+INSERT INTO Usuarios (IdPersona, NombreUsuario, Contraseña, FechaCreacion) VALUES (1, 'huallpa', '61964479', '2024-05-23');
+
+CREATE TABLE JefesDeAlmacen (
+    IdJefeAlmacen INT AUTO_INCREMENT PRIMARY KEY,
+    Nombres VARCHAR(100),
+    Apellidos VARCHAR(100),
+    Celular VARCHAR(20)
+);
+
+CREATE TABLE Entidades (
+    RUC VARCHAR(20) PRIMARY KEY,
+    IdJefeAlmacen INT,
+    NombreEntidad VARCHAR(100),
+    FOREIGN KEY (IdJefeAlmacen) REFERENCES JefesDeAlmacen(IdJefeAlmacen)
+);
+
+CREATE TABLE OrdenesDeCompra (
+    NumeroDeOC INT AUTO_INCREMENT PRIMARY KEY,
+    NombreEntidad VARCHAR(100),
+    FechaNotificacion DATE,
+    FechaVencimiento DATE,
+    RUC VARCHAR(20),
+    FOREIGN KEY (RUC) REFERENCES Entidades(RUC)
+);
+
+CREATE TABLE Cobranza (
+    IdCobranza INT AUTO_INCREMENT PRIMARY KEY,
+    NumeroOC INT,
+    UnidadEjecutora VARCHAR(100),
+    RegSIAF VARCHAR(100),
+    Estados VARCHAR(50),
+    Fase VARCHAR(50),
+    MontoAdeudo DECIMAL(10, 2),
+    GuiaRemision VARCHAR(100),
+    Factura VARCHAR(100),
+    FOREIGN KEY (NumeroOC) REFERENCES OrdenesDeCompra(NumeroDeOC)
+);
+
+CREATE TABLE ReportesOC (
+    IdReporte INT AUTO_INCREMENT PRIMARY KEY,
+    IdPersona INT,
+    IdCobranza INT,
+    Fecha DATE,
+    FOREIGN KEY (IdPersona) REFERENCES Personas(IdPersona),
+    FOREIGN KEY (IdCobranza) REFERENCES Cobranza(IdCobranza)
+);
