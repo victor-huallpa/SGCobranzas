@@ -4,17 +4,16 @@ class LoginModel{
     private $objconnection;
     private $ejecucion;
     private $filas;
-
+    //datos
+    public $datos;
     function __construct()
     {
         $this->objconnection = dataBase::startConection()->showConection();
     }
     //login usuario
     public function consultaUser($dataU) {
-        // $this->usuario = $dataU[0];
-        // $this->contrasenia = $dataU[1];
         try {
-            $sql = "SELECT * FROM Usuarios WHERE NombreUsuario = :usuario AND contrasenia = :contrasenia;";
+            $sql = "SELECT * FROM Usuarios WHERE Usuario = :usuario AND Contrasenia = :contrasenia;";
             $this->ejecucion = $this->objconnection->prepare($sql);
             $this->ejecucion->bindParam(':usuario', $dataU[0]);
             $this->ejecucion->bindParam(':contrasenia', $dataU[1]);
@@ -22,19 +21,12 @@ class LoginModel{
             $this->filas = $this->ejecucion->rowCount();
             if ($this->filas > 0) {
                 $datos = $this->ejecucion->fetchAll(PDO::FETCH_ASSOC);
-                $datos = [$datos[0]['NombreUsuario']];
-                // return $datos;
-                // exit();
-            }else{
-                echo 'no se encontro nada';
+                $this->datos = [$datos[0]['Usuario'], $datos[0]['Contrasenia']];
             }
         } catch (PDOException $e) {
             echo 'Hubo un problema en la conexión: ' . $e->getMessage();
         }
     }
+    //datos de ordenes de compra
 }
-// $datos  = ['huallpa', '61964479'];
-// $objLogin = new LoginModel();
-// $objLogin->consultaUser($datos);
-
 ?>

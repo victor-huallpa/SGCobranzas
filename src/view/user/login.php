@@ -1,14 +1,9 @@
 <?php 
-// require_once '../../controller/loginController.php'; 
-// $objlogin = new loginController();
-if($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST['btnIniciar'])){
-    // $objlogin->datosUsuario($datos);
-    // header('location:../view/user/login.php');
-    // $objloginC = new loginController;
-	echo 'entraste';
-}else{
-	echo 'donde estas';
-}
+session_start();
+if ($_SESSION['mensaje'] === 'imprimir'): 
+	echo "<script> alert('usuario o contraseña incorrecto');</script>"; 
+	$_SESSION['mensaje'] = '';
+endif; 
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -20,32 +15,49 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST['btnIniciar'])){
 </head>
 <body>
 	<div class="full-box login-container cover">
-		<form action="login.php" method="POST" class="logInForm">
+		<form action="../../controller/loginController.php" method="POST" class="logInForm">
 			<p class="text-center text-muted"><i class="zmdi zmdi-account-circle zmdi-hc-5x"></i></p>
 			<p class="text-center text-muted text-uppercase">Inicia sesión con tu cuenta</p>
 			<div class="form-group label-floating">
-			  <label class="control-label" for="UserName">Usuario <?php echo $objlogin->usuarioM; ?></label>
-			  <input name="usuari" class="form-control" id="UserName" type="text">
-			  <p class="help-block">Escribe tú nombre de usuario</p>
+				<label class="control-label" for="UserName">Usuario   
+				<?php if (isset($_SESSION['errores']['usuarioU'])):
+			  		echo $_SESSION['errores']['usuarioU']; 
+				endif; ?>
+				</label>
+			  	<input name="usuario" class="form-control" id="UserName" type="text"
+					value=
+					"<?php if (isset($_SESSION['contentU']['user'])):
+						echo $_SESSION['contentU']['contentU']; 
+					endif; ?>">
+			  	<p class="help-block">Escribe tú nombre de usuario</p>
+			  	
 			</div>
 			<div class="form-group label-floating">
-			  <label class="control-label" for="UserPass">Contraseña <?php echo $objlogin->usuarioM;?></label>
-			  <input name="passU" class="form-control" id="UserPass" type="text">
-			  <p class="help-block">Escribe tú contraseña</p>
+				<label class="control-label" for="UserPass">Contraseña
+					<?php if (isset($_SESSION['errores']['passU'])):
+						echo $_SESSION['errores']['passU'];
+					endif; ?>
+				</label>
+			  	<input name="passU" class="form-control" id="UserPass" type="text">
+			  	<p class="help-block">Escribe tú contraseña</p>
 			</div>
 			<div class="form-group text-center">
 				<input type="submit" name="btnIniciar" value="Iniciar sesión" class="btn btn-info" style="color: #FFF;">
 			</div>
 		</form>
+	<?php
+    // Limpiar errores después de mostrarlos
+    unset($_SESSION['errores']);
+    ?>
 	</div>
 	<!--====== Scripts -->
-	<script src="./js/jquery-3.1.1.min.js"></script>
-	<script src="./js/bootstrap.min.js"></script>
-	<script src="./js/material.min.js"></script>
-	<script src="./js/ripples.min.js"></script>
-	<script src="./js/sweetalert2.min.js"></script>
-	<script src="./js/jquery.mCustomScrollbar.concat.min.js"></script>
-	<script src="./js/main.js"></script>
+	<script src="../../../public/js/jquery-3.1.1.min.js"></script>
+	<script src="../../../public/js/bootstrap.min.js"></script>
+	<script src="../../../public/js/material.min.js"></script>
+	<script src="../../../public/js/ripples.min.js"></script>
+	<script src="../../../public/js/sweetalert2.min.js"></script>
+	<script src="../../../public/js/jquery.mCustomScrollbar.concat.min.js"></script>
+	<script src="../../../public/js/main.js"></script>
 	<script>
 		$.material.init();
 	</script>

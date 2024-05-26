@@ -1,0 +1,9 @@
+{
+    "material-icon-theme.activeIconPack": "qwik",
+    "workbench.activityBar.iconClickBehavior": "toggle",
+    "workbench.preferredDarkColorTheme": "Tomorrow Night Blue",
+    "workbench.preferredHighContrastColorTheme": "Activate SCARLET protocol (beta)",
+    "workbench.editor.autoLockGroups": {
+        "default": true
+    }
+}

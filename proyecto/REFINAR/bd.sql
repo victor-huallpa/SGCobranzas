@@ -1,0 +1,177 @@
+CREATE TABLE `Personas` (--seleccionar hehco
+  `IdPersona` int AUTO_INCREMENT PRIMARY KEY,
+  `Nombre` varchar(100) NOT NULL,
+  `Apellido` varchar(100) NOT NULL,
+  `DNI` int(8) NOT NULL,
+  `Celular` varchar(10) NOT NULL,
+  `Correo` varchar(100)
+);
+INSERT INTO Personas (Nombre, Apellido, DNI, Celular, Correo) VALUES
+('Juan', 'Perez', 12345678, '9876543210', 'juan.perez@example.com'),
+('Maria', 'Gonzalez', 23456789, '9876543211', 'maria.gonzalez@example.com'),
+('Carlos', 'Lopez', 34567890, '9876543212', 'carlos.lopez@example.com'),
+('Ana', 'Martinez', 45678901, '9876543213', 'ana.martinez@example.com'),
+('Luis', 'Rodriguez', 56789012, '9876543214', 'luis.rodriguez@example.com');
+
+CREATE TABLE `Usuarios` (--seleccion hecho
+  `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersonas TB Personas',
+  `Usuario` varchar(100) NOT NULL,
+  `Contrasenia` varchar(100) NOT NULL,
+  `FechaCreacion` date NOT NULL
+);
+INSERT INTO Usuarios (IdPersona, Usuario, Contrasenia, FechaCreacion) VALUES
+(1, 'juanp', 'password123', '2024-05-01'),
+(2, 'mariag', 'password123', '2024-05-02'),
+(3, 'carlosl', 'password123', '2024-05-03'),
+(4, 'anam', 'password123', '2024-05-04'),
+(5, 'luisr', 'password123', '2024-05-05');
+
+-- datos ordenes de compra
+CREATE TABLE `OrdenesCompra` (--registrar hecho
+  `idOC` int PRIMARY KEY AUTO_INCREMENT ,
+  `NumeroOC` int NOT NULL,
+  `RUC` BIGINT NOT NULL COMMENT 'llave foranea de RUC TB Entidades',
+  `Estado` varchar(100) NOT NULL,
+  `Fase` varchar(100) NOT NULL,
+  `RegistroSIAF` varchar(100) NOT NULL,
+  `MontoAdeudo` DOUBLE(15,2) NOT NULL,
+  `UnidadEjecutora` int NOT NULL,
+  `GuiaRemision` VARCHAR(100) NOT NULL,
+  `Factura` VARCHAR(100) NOT NULL,
+  `PDF`  LONGBLOB NOT NULL,
+  `FechaEmicion` DATE NOT NULL,
+  `FechaVencimiento` DATE NOT NULL,
+  `IdProveedor` INT NOT NULL COMMENT 'llave foranea de IdProveedor TB Proveedores'
+);
+CREATE TABLE `Entidades` (--registrar hecho
+  `Entidad` VARCHAR(100) NOT NULL,
+  `Direccion` VARCHAR (200) NOT NULL,
+  `RUC` BIGINT PRIMARY KEY NOT NULL,
+  `IdJefeAlmacen` int COMMENT 'llave foranea de IdJefeAlmacen TB JefesAlmacen'
+);
+CREATE TABLE `JefesAlmacen` ( --registrar hecho
+  `IdJefesAlmacen` int AUTO_INCREMENT PRIMARY KEY,
+  `Nombres` varchar(100) NOT NULL,
+  `Apellidos` varchar(100) NOT NULL,
+  `Celular` varchar(12) NOT NULL
+);
+CREATE TABLE `ReportesCobranzas` (
+  `IdReporte` int AUTO_INCREMENT PRIMARY KEY,
+  `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersona TB Personas',
+  `idOC` int NOT NULL COMMENT 'llave foranea de idOC TB OrdenesCompra',
+  `FechaReporte` date
+);
+CREATE TABLE `Proveedores` (--registro hecho
+  `IdProveedor` int AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  `Empresa` VARCHAR (50) NOT NULL,
+  `RUC` BIGINT NOT NULL,
+  `Direccion` VARCHAR (100)
+);
+ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`IdProveedor`) REFERENCES `Proveedores` (`IdProveedor`);
+
+ALTER TABLE `Usuarios` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
+
+ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`RUC`) REFERENCES `Entidades` (`RUC`);
+
+ALTER TABLE `Entidades` ADD FOREIGN KEY (`IdJefeAlmacen`) REFERENCES `JefesAlmacen` (`IdJefesAlmacen`);
+
+ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
+
+ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesCompra` (`idOC`);
+
+--consultas JOIN
+  --personas y usuarios
+  SELECT 
+      p.IdPersona,
+      p.Nombre,
+      p.Apellido,
+      u.Usuario,
+      u.FechaCreacion
+  FROM 
+      Personas p
+  JOIN 
+      Usuarios u ON p.IdPersona = u.IdPersona;
+    -- orden compra, entidad y proveedor
+    SELECT 
+      oc.idOC,
+      oc.NumeroOC,
+      oc.Estado,
+      oc.Fase,
+      oc.RegistroSIAF,
+      oc.MontoAdeudo,
+      oc.UnidadEjecutora,
+      oc.GuiaRemision,
+      oc.Factura,
+      oc.FechaEmicion,
+      oc.FechaVencimiento,
+      e.Entidad,
+      e.Direccion AS DireccionEntidad,
+      p.Empresa AS Proveedor,
+      p.Direccion AS DireccionProveedor
+  FROM 
+      OrdenesCompra oc
+  JOIN 
+      Entidades e ON oc.RUC = e.RUC
+  JOIN 
+      Proveedores p ON oc.IdProveedor = p.IdProveedor;
+
+  --entidad y jefe almacen
+  SELECT 
+    e.Entidad,
+    e.Direccion,
+    e.RUC,
+    ja.Nombres AS JefeNombre,
+    ja.Apellidos AS JefeApellido,
+    ja.Celular AS JefeCelular
+  FROM 
+      Entidades e
+  JOIN 
+      JefesAlmacen ja ON e.IdJefeAlmacen = ja.IdJefesAlmacen;
+
+  --reporteCo, persona y orden compra
+  SELECT 
+    rc.IdReporte,
+    rc.FechaReporte,
+    p.Nombre,
+    p.Apellido,
+    oc.NumeroOC,
+    oc.Estado,
+    oc.Fase
+  FROM 
+      ReportesCobranzas rc
+  JOIN 
+      Personas p ON rc.IdPersona = p.IdPersona
+  JOIN 
+      OrdenesCompra oc ON rc.idOC = oc.idOC;
+
+--consultas mostrar tablas entidad, orden compra, proveedor y jefe almacen
+  SELECT 
+      idOC,
+      NumeroOC,
+      RUC,
+      Estado,
+      Fase,
+      RegistroSIAF,
+      MontoAdeudo,
+      UnidadEjecutora,
+      GuiaRemision,
+      Factura,
+      FechaEmicion,
+      FechaVencimiento,
+      IdProveedor
+  FROM 
+      OrdenesCompra;
+  SELECT 
+      *
+  FROM 
+      JefesAlmacen;
+  SELECT 
+      *
+  FROM 
+      Entidades;
+  SELECT 
+      *
+  FROM 
+      Proveedores;
+
+--
