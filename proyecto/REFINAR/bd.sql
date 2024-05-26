@@ -6,26 +6,12 @@ CREATE TABLE `Personas` (--seleccionar hehco
   `Celular` varchar(10) NOT NULL,
   `Correo` varchar(100)
 );
-INSERT INTO Personas (Nombre, Apellido, DNI, Celular, Correo) VALUES
-('Juan', 'Perez', 12345678, '9876543210', 'juan.perez@example.com'),
-('Maria', 'Gonzalez', 23456789, '9876543211', 'maria.gonzalez@example.com'),
-('Carlos', 'Lopez', 34567890, '9876543212', 'carlos.lopez@example.com'),
-('Ana', 'Martinez', 45678901, '9876543213', 'ana.martinez@example.com'),
-('Luis', 'Rodriguez', 56789012, '9876543214', 'luis.rodriguez@example.com');
-
 CREATE TABLE `Usuarios` (--seleccion hecho
   `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersonas TB Personas',
   `Usuario` varchar(100) NOT NULL,
   `Contrasenia` varchar(100) NOT NULL,
   `FechaCreacion` date NOT NULL
 );
-INSERT INTO Usuarios (IdPersona, Usuario, Contrasenia, FechaCreacion) VALUES
-(1, 'juanp', 'password123', '2024-05-01'),
-(2, 'mariag', 'password123', '2024-05-02'),
-(3, 'carlosl', 'password123', '2024-05-03'),
-(4, 'anam', 'password123', '2024-05-04'),
-(5, 'luisr', 'password123', '2024-05-05');
-
 -- datos ordenes de compra
 CREATE TABLE `OrdenesCompra` (--registrar hecho
   `idOC` int PRIMARY KEY AUTO_INCREMENT ,
@@ -174,4 +160,16 @@ ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesComp
   FROM 
       Proveedores;
 
---
+--insertar datos
+  INSERT INTO Personas (Nombre, Apellido, DNI, Celular, Correo) VALUES
+  ('Juan', 'Perez', 12345678, '9876543210', 'juan.perez@example.com'),
+  ('Maria', 'Gonzalez', 23456789, '9876543211', 'maria.gonzalez@example.com'),
+  ('Carlos', 'Lopez', 34567890, '9876543212', 'carlos.lopez@example.com'),
+  ('Ana', 'Martinez', 45678901, '9876543213', 'ana.martinez@example.com'),
+  ('Luis', 'Rodriguez', 56789012, '9876543214', 'luis.rodriguez@example.com');
+  INSERT INTO Usuarios (IdPersona, Usuario, Contrasenia, FechaCreacion) VALUES
+  (1, 'juanp', 'password123', '2024-05-01'),
+  (2, 'mariag', 'password123', '2024-05-02'),
+  (3, 'carlosl', 'password123', '2024-05-03'),
+  (4, 'anam', 'password123', '2024-05-04'),
+  (5, 'luisr', 'password123', '2024-05-05');
