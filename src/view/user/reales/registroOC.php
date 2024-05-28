@@ -10,11 +10,11 @@ session_start();
 				<li class="pull-left">
 					<a href="#!" class="btn-menu-dashboard"><i class="zmdi zmdi-more-vert"></i></a>
 				</li>
-				<li>
+				<!-- <li>
 					<a href="search.html" class="btn-search">
 						<i class="zmdi zmdi-search"></i>
 					</a>
-				</li>
+				</li> -->
 			</ul>
 		</nav>
 		
@@ -33,8 +33,7 @@ session_start();
 					<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ORDEN DE COMPRA</h3>
 				</div>
 				<div class="panel-body">
-					<form action="" method="post"></form>
-					<form action="../../controller/registroOCController.php" method="POST">
+					<form action="../../controller/registroOCController.php" method="POST" enctype="multipart/form-data" accept="application/pdf">
 						<!-- DATOS ORDEN DE COMPRA-->
 						<fieldset>
 							<legend><i class="zmdi zmdi-library"></i> &nbsp; Información básica</legend>
@@ -109,7 +108,7 @@ session_start();
 						</fieldset>
 						<br>
 						<!-- DATOS ENTIDAD-->
-						<!-- <fieldset>
+						<fieldset>
 							<legend><i class="zmdi zmdi-labels"></i> &nbsp; Datos de Entidad</legend>
 							<div class="container-fluid">
 								<div class="row">
@@ -139,7 +138,7 @@ session_start();
 				    				</div>
 									<div class="col-xs-12 col-sm-6">
 										<div class="form-group label-floating">
-											<label class="control-label">Nombres y Apellidos Jefe de Almacen</label>
+											<label class="control-label">Nombres Jefe de Almacen</label>
 											<div class="form-group label-floating">
 												<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="nombreJA" maxlength="30">
 											</div>
@@ -155,9 +154,9 @@ session_start();
 				    				</div>
 								</div>
 							</div>
-						</fieldset> -->
+						</fieldset>
 						<!-- DATOS PROVEEDOR-->
-						<!-- <fieldset>
+						<fieldset>
 							<legend><i class="zmdi zmdi-labels"></i> &nbsp; Proveedor</legend>
 							<div class="container-fluid">
 								<div class="row">
@@ -195,9 +194,9 @@ session_start();
 							</div>
 						</fieldset>
 						<br>
-						<br> -->
+						<br>
 						<!-- OBSERVACIONES-->
-						<!-- <fieldset>
+						<fieldset>
 							<legend><i class="zmdi zmdi-assignment-o"></i> &nbsp; Observaciones de la Orden de Compra</legend>
 							<div class="container-fluid">
 								<div class="row">
@@ -210,9 +209,9 @@ session_start();
 								</div>
 							</div>
 						</fieldset>
-						<br> -->
+						<br>
 						<!-- SUBIR ARCHIVO-->
-						<!-- <fieldset>
+						<fieldset>
 							<legend><i class="zmdi zmdi-attachment-alt"></i> &nbsp; Archivo Ordenes Compras</legend>
 							<div class="col-xs-12">
 								<div class="form-group">
@@ -229,7 +228,7 @@ session_start();
 									<span><small>Tamaño máximo de los archivos adjuntos 5MB. Tipos de archivos permitidos: documentos PDF</small></span>
 								</div>
 							</div>
-						</fieldset> -->
+						</fieldset>
 						<p class="text-center" style="margin-top: 20px;">
 					    	<button type="submit" class="btn btn-info btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> Guardar</button>
 					    </p>

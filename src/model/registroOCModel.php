@@ -1,245 +1,119 @@
 <?php
 require_once '../../config/dataBase.php';
-class RegistroOCModel{
-    //proedades
-    private $coneccion;
+class registroOCM{
     private $objconnection;
-    private $idJefeA;
-    private $rucEntidad;
-    private $idOC;
-    private $idProveedor;
+    private $consulta;
+
+    private $datosEP;
     function __construct(){
         $this->objconnection = dataBase::startConection()->showConection();
     }
-//JEFES DE ALAMCEN
-    //traer datos Jefe almacen
-    public function seleccionJefeA($datosJefeA){
-        try{
-            // print_r($datosJefeA);
-            $sql = "SELECT * FROM JefesAlmacen WHERE Nombres = :nombre AND  Apellidos = :apellido AND Celular = :celular;";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':nombre', $datosJefeA[0]);
-            $this->coneccion->bindParam(':apellido', $datosJefeA[1]);
-            $this->coneccion->bindParam(':celular', $datosJefeA[2]);
 
-            $this->coneccion->execute();
-            $this->validarExistenciaJA($datosJefeA);
-        }catch(PDOException $e){
-            echo 'error al seleccionar datos de feje almacen '.$e->getMessage();
-        }
-    }
-    // verificar existencia de datos de feje de almacen
-    private function validarExistenciaJA($datosJefeA){
-        $filas = $this->coneccion->fetch(PDO::FETCH_ASSOC);
-        if($filas){
-            if(isset($filas['IdJefesAlmacen'])){
-                $this->idJefeA = $filas['IdJefesAlmacen'];
-            }else{
-                $this->insertaJefesA($datosJefeA);
-                echo 'no se encontro nada ';
-            }
-        }else{
-            $this->insertaJefesA($datosJefeA);
-        }
-    }
-    //insertar datos tabla jefes almacen
-    private function insertaJefesA($datosJefeA){
+    //traer id proveedor con select
+    public function seleccionarP($datoP){
         try{
-            $sql = "INSERT INTO JefesAlmacen VALUES (NULL, :nombre, :apellido, :celular);";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':nombre', $datosJefeA[0]);
-            $this->coneccion->bindParam(':apellido', $datosJefeA[1]);
-            $this->coneccion->bindParam(':celular', $datosJefeA[2]);
-            $this->coneccion->execute();
-
-            $filas = $this->coneccion->rowCount();
-            if($filas > 0){
-                $this->seleccionJefeA($datosJefeA);
-            }else{
-                echo 'no se inserto nada';
-            }
+            $sql = "SELECT IdProveedor FROM Proveedores WHERE Empresa = :proveedor ;";
+            $this->consulta = $this->objconnection->prepare($sql);
+            $this->consulta->bindParam(':proveedor', $datoP);
+            $this->consulta->execute();
+            $filas = $this->consulta->fetch(PDO::FETCH_ASSOC);
+            return $filas;
         }catch(PDOException $e){
-            echo 'error al insertar datos de feje almacen '.$e->getMessage();
+            echo 'error: '. $e->getMessage();
         }
     }
-//PROVEEDOR 
-    //seleccionar datos de ORDENES  DE COMPRA
-    public function seleccionProveedor($datosProveedor){
+    //traer ruc entidad
+    public function seleccionarE($datoE){
         try{
-            // print_r($datosJefeA);
-            $sql = "SELECT IdProveedor FROM Proveedores WHERE Empresa = :empresa AND  RUC = :ruc AND Direccion = :direccion;";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':empresa', $datosProveedor[0]);
-            $this->coneccion->bindParam(':ruc', $datosProveedor[1], PDO::PARAM_INT);
-            $this->coneccion->bindParam(':direccion', $datosProveedor[2]);
-            $this->coneccion->execute();
-            $this->validarExistenciaProveedor($datosProveedor);
-            // echo 'se selecciono correctamente la OC';
+            $sql = "SELECT RUC FROM Entidades WHERE Entidad = :nombreE ;";
+            $this->consulta = $this->objconnection->prepare($sql);
+            $this->consulta->bindParam(':nombreE', $datoE);
+            $this->consulta->execute();
+            $filas = $this->consulta->fetch(PDO::FETCH_ASSOC);
+            return $filas;
         }catch(PDOException $e){
-            echo 'error al seleccionar proveedor '.$e->getMessage();
+            echo 'error: '. $e->getMessage();
         }
     }
-    //verificar existencia de ORDENES  DE COMPRA
-    private function validarExistenciaProveedor($datosProveedor){
-        $filas = $this->coneccion->fetch(PDO::FETCH_ASSOC);
-        if($filas){
-            if(isset($filas['IdProveedor'])){
-                $this->idProveedor = $filas['IdProveedor'];
-                // echo $this->idProveedor;
-                // $datosAlamcen = [];
-                // $this->insertarEntidades($datosAlamcen);
-            }else{
-                // echo 'llegaste lectura';
-                // $this->insertarOC($datosOC);
-                echo 'no se encontro nada ';
-            }
-        }else{
-            $this->insertarProveedor($datosProveedor);
-            // echo 'estas almacenando datos';
-        }
-    }
-    //insertar datos de ORDENES  DE COMPRA
-    private function insertarProveedor($datosProveedor){
+    //verificamos si existe orden de compra
+    public function selccionarOC($datosOC){
         try{
-            $sql = "INSERT INTO Proveedores VALUES (NULL, :empresa, :ruc, :direccion);";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':empresa', $datosProveedor[0]);
-            $this->coneccion->bindParam(':ruc', $datosProveedor[1], PDO::PARAM_INT);
-            $this->coneccion->bindParam(':direccion', $datosProveedor[2]);
-
-            $this->coneccion->execute();
-            $this->seleccionProveedor($datosProveedor);
-            // echo 'se inserto datos de orden de compra';
-        }catch(PDOException $e){
-            echo 'falla al insertar proveedor: '.$e->getMessage();
-        }catch (Exception $e) {
-            echo 'Falla al insertar 1 proveedor: ' . $e->getMessage();
-        }
-    }
-
-//ENTIDAD
-    //seleccionar datos de entidad
-    public function seleccionEntidad($datosEntidad){
-        try{
-            // print_r($datosJefeA);
-            $sql = "SELECT * FROM Entidades WHERE Entidad = :entidad AND  Direccion = :direccion AND RUC = :ruc;";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':entidad', $datosEntidad[0]);
-            $this->coneccion->bindParam(':direccion', $datosEntidad[1]);
-            $this->coneccion->bindParam(':ruc', $datosEntidad[2], PDO::PARAM_INT);
-
-            $this->coneccion->execute();
-            $this->validarExistenciaE($datosEntidad);
-            // echo 'se selecciono correctamente a LA ENTIDAD';
-        }catch(PDOException $e){
-            echo 'error al seleccionar datos de feje almacen '.$e->getMessage();
-        }
-    }
-    //verificar existencia de entidad
-    private function validarExistenciaE($datosEntidad){
-        $filas = $this->coneccion->fetch(PDO::FETCH_ASSOC);
-        if($filas){
-            if(isset($filas['RUC'])){
-                $this->rucEntidad = $filas['RUC'];
-            }else{
-                echo 'no se encontro nada ';
-            }
-        }else{
-            $this->insertarEntidades($datosEntidad);
-        }
-    }
-    //insertar datos de entidad
-    private function insertarEntidades($datosEntidad){
-        try{
-            $sql = "INSERT INTO Entidades VALUES (:entidad, :direccion, :ruc, :idJefeA);";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':entidad', $datosEntidad[0]);
-            $this->coneccion->bindParam(':direccion', $datosEntidad[1]);
-            $this->coneccion->bindParam(':ruc', $datosEntidad[2], PDO::PARAM_INT);
-            $this->coneccion->bindParam(':idJefeA', $this->idJefeA, PDO::PARAM_INT);
-            $this->coneccion->execute();
-            $this->seleccionEntidad($datosEntidad);
-        }catch(PDOException $e){
-            echo 'falla al insertar entidad: '.$e->getMessage();
-        }catch (Exception $e) {
-            echo 'Falla al insertar entidad: ' . $e->getMessage();
-        }
-    }
-//ORDENES DE COMPRA;
-    //seleccionar datos de ORDENES  DE COMPRA
-    public function seleccionOC($datosOC){
-        try{
-            // print_r($datosJefeA);
             $sql = "SELECT idOC FROM OrdenesCompra WHERE NumeroOC = :numeroOC AND  RUC = :ruc;";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':numeroOC', $datosOC[0], PDO::PARAM_INT);
-            $this->coneccion->bindParam(':ruc', $this->rucEntidad, PDO::PARAM_INT);
-            $this->coneccion->execute();
-            $this->validarExistenciaOC($datosOC);
-            // echo 'se selecciono correctamente la OC';
+            $this->consulta = $this->objconnection->prepare($sql);
+            $this->consulta->bindParam(':numeroOC', $datosOC[0], PDO::PARAM_INT);
+            $this->consulta->bindParam(':ruc', $datosOC[1], PDO::PARAM_INT);
+            $this->consulta->execute();
+            $filas = $this->consulta->fetch(PDO::FETCH_ASSOC);
+            return $filas;
+            // $this->validarExistenciaOC($datosOC);
         }catch(PDOException $e){
-            echo 'error al seleccionar datos de OC '.$e->getMessage();
+            echo 'algo paso con verificar oc: '. $e->getMessage();
         }
     }
-    //verificar existencia de ORDENES  DE COMPRA
-    private function validarExistenciaOC($datosOC){
-        $filas = $this->coneccion->fetch(PDO::FETCH_ASSOC);
-        if($filas){
-            if(isset($filas['idOC'])){
-                $this->idOC = $filas['idOC'];
-                // echo $this->idOC;
-                // $datosAlamcen = [];
-                // $this->insertarEntidades($datosAlamcen);
-            }else{
-                // echo 'llegaste lectura';
-                // $this->insertarOC($datosOC);
-                echo 'no se encontro nada ';
-            }
-        }else{
-            $this->insertarOC($datosOC);
-            // echo 'estas almacenando datos';
-        }
-    }
-    //insertar datos de ORDENES  DE COMPRA
-    private function insertarOC($datosOC){
+    //insertar datos a orden de compra
+    public function insertarOC ($datosOC){
         try{
-            $sql = "INSERT INTO OrdenesCompra VALUES (NULL, :numeroOC, :ruc, :Estado, :Fase, :RegistroSIAF, :MontoAdeudo, :UnidadEjecutora, :GuiaRemision, :Factura, :pdf, :fechaE, :fechV, :idProveedor);";
-            $this->coneccion = $this->objconnection->prepare($sql);
-            $this->coneccion->bindParam(':numeroOC', $datosOC[0], PDO::PARAM_INT);
-            $this->coneccion->bindParam(':ruc', $this->rucEntidad);
-            $this->coneccion->bindParam(':Estado', $datosOC[1]);
-            $this->coneccion->bindParam(':Fase', $datosOC[2]);
-            $this->coneccion->bindParam(':RegistroSIAF', $datosOC[3]);
-            $this->coneccion->bindParam(':MontoAdeudo', $datosOC[4]);
-            $this->coneccion->bindParam(':UnidadEjecutora', $datosOC[5], PDO::PARAM_INT);
-            $this->coneccion->bindParam(':GuiaRemision', $datosOC[6]);
-            $this->coneccion->bindParam(':Factura', $datosOC[7]);
-            $this->coneccion->bindParam(':pdf', $datosOC[8]);
-            $this->coneccion->bindParam(':fechaE', $datosOC[9]);
-            $this->coneccion->bindParam(':fechV', $datosOC[10]);
-            $this->coneccion->bindParam(':idProveedor', $this->idProveedor);
-            $this->coneccion->execute();
-            $this->seleccionOC($datosOC);
+            $sql = "INSERT INTO OrdenesCompra VALUES (NULL, :numeroOC, :ruc, :Estado, :Fase, :RegistroSIAF, :MontoAdeudo, :UnidadEjecutora, :GuiaRemision, :Factura, :pdf, :fechaE, :fechV, :idProveedor, :descripcion);";
+            $this->consulta = $this->objconnection->prepare($sql);
+            $this->consulta->bindParam(':numeroOC', $datosOC[0]['numeroOC'], PDO::PARAM_INT);
+            $this->consulta->bindParam(':ruc', $datosOC[], PDO::PARAM_INT);
+            $this->consulta->bindParam(':Estado', $datosOC[0]['estado']);
+            $this->consulta->bindParam(':Fase', $datosOC[0]['fase']);
+            $this->consulta->bindParam(':RegistroSIAF', $datosOC[0]['expeS']);
+            $this->consulta->bindParam(':MontoAdeudo', $datosOC[0]['montoA']);
+            $this->consulta->bindParam(':UnidadEjecutora', $datosOC[0]['unidadEje'], PDO::PARAM_INT);
+            $this->consulta->bindParam(':GuiaRemision', $datosOC[0]['numeroG']);
+            $this->consulta->bindParam(':Factura', $datosOC[0]['numeroF']);
+            $this->consulta->bindParam(':pdf', $datosOC[3]);
+            $this->consulta->bindParam(':fechaE', $datosOC[0]['fechaI']);
+            $this->consulta->bindParam(':fechV', $datosOC[0]['fechaV']);
+            $this->consulta->bindParam(':idProveedor', $datosOC[1]);
+            $this->consulta->bindParam(':descripcion', $datosOC[0]['observacionOC']);
+            $this->consulta->execute();
+
+            $filas = $this->consulta->rowCount();
+            return $filas;
             // echo 'se inserto datos de orden de compra';
         }catch(PDOException $e){
             echo 'falla al insertar orden compra: '.$e->getMessage();
         }catch (Exception $e) {
             echo 'Falla al insertar orden de compras: ' . $e->getMessage();
         }
+        // print_r($datosOC[0]);
+        // echo 'hola';
     }
+
+    //mostra proveedore
+    public function mostrarP(){
+        try{
+            $sql = "SELECT Empresa FROM Proveedores;";
+            $this->consulta = $this->objconnection->prepare($sql);
+            $this->consulta->execute();
+            $this->datosEP[0] = $this->consulta->fetchAll(PDO::FETCH_ASSOC);
+            $filas = $this->mostrarE();
+            return $filas;
+        }catch(PDOException $e){
+            echo 'error: '. $e->getMessage();
+        }
+    }
+    //mostrar entidades
+    private function mostrarE(){
+        try{
+            $sql = "SELECT Entidad FROM Entidades;";
+            $this->consulta = $this->objconnection->prepare($sql);
+            $this->consulta->execute();
+            $this->datosEP[1] = $this->consulta->fetchAll(PDO::FETCH_ASSOC);
+            return $this->datosEP;
+        }catch(PDOException $e){
+            echo 'error: '. $e->getMessage();
+        }
+    }
+    //retornar datos filas y ejecutar
+    private function returDatos(){
+            $filas = $this->consulta->fetch(PDO::FETCH_ASSOC);
+            return $filas;
+    }
+
 }
 
-//final logica de registrar datos de 
-$datosJefeA = ['juancho', 'jerry', '915664652'];
-$datosEntidad = ['municipalidad mancora', 'jr lima', 12345678949];
-
-$pdf = file_get_contents('proyecto-de-innovacion-senati.pdf');
-$datosOC = [124557, 'compromiso', 'pendiente', 'reg-004564', 123254.65, 12345, 'gia-456', 'fac-124',$pdf,'25/06/25', '26/05/24'];
-
-$datosProveedor = ['grupo perusis', 12345678910, 'jr moquegua 190'];
-$objRegistroOCM = new RegistroOCModel();
-$objRegistroOCM->seleccionJefeA($datosJefeA);
-$objRegistroOCM->seleccionProveedor($datosProveedor);
-$objRegistroOCM->seleccionEntidad($datosEntidad);
-$objRegistroOCM->seleccionOC($datosOC);
 ?>

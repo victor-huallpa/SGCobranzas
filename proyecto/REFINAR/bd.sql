@@ -27,7 +27,8 @@ CREATE TABLE `OrdenesCompra` (--registrar hecho
   `PDF`  LONGBLOB NOT NULL,
   `FechaEmicion` DATE NOT NULL,
   `FechaVencimiento` DATE NOT NULL,
-  `IdProveedor` INT NOT NULL COMMENT 'llave foranea de IdProveedor TB Proveedores'
+  `IdProveedor` INT NOT NULL COMMENT 'llave foranea de IdProveedor TB Proveedores',
+  `Descripcion` VARCHAR COMMENT 'campo opcional para llenar'
 );
 CREATE TABLE `Entidades` (--registrar hecho
   `Entidad` VARCHAR(100) NOT NULL,
@@ -144,7 +145,8 @@ ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesComp
       Factura,
       FechaEmicion,
       FechaVencimiento,
-      IdProveedor
+      IdProveedor,
+      Descripcion
   FROM 
       OrdenesCompra;
   SELECT 

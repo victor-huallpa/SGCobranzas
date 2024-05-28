@@ -1,39 +1,146 @@
 <?php
-class RegistroOC {
+require_once "../model/registroOCModel.php";
+require_once "registroPController.php";
+require_once "regsitrarEController.php";
+session_start();
+// session_destroy();
+class registroOCController{
+    //propiedades;
     private $ordenCompra;
-//INFORMACION BASICA
-    //validar fase de la orden de compra
-    public function validarFaseOC($datosOC){
-        if(!empty($datosOC[0]) && ($datosOC[0] === 'COMPROMISO' || $datosOC[0] === 'DEVENGADO' || $datosOC[0] === 'GIRADO' )){
-            $this->ordenCompra['false'] = $datosOC[0];
-            $this->validarEstadoOC($datosOC[1]);
-            echo 'fase correcta';
+    private $objregistroOCM;
+
+    function __construct(){
+        $this->objregistroOCM = new registroOCM();
+    }
+
+    public function validarOC($datosOC){
+        $this->ordenCompra = $datosOC;
+        if(!empty($datosOC[0]) && !empty($datosOC[1]) && !empty($datosOC[2]) && !empty($datosOC[3]) && !empty($datosOC[4]) && !empty($datosOC[5]) && !empty($datosOC[6]) && !empty($datosOC[7]) && !empty($datosOC[8]) && !empty($datosOC[9]) && !empty($datosOC[10]) && !empty($datosOC[11])){
+            $_SESSION['datosOC'] = $_POST;
+
+            $PDF = $this->validarPDF($_FILES["OCpdf"]); 
+            $datosOC[8] = $PDF[0];
+            if($PDF[1]){
+                $idP = $this->importarIDP($datosOC[11]);
+            }else{
+            }
+            // $rucE = $this->importarRUCE($datosOC[10]);
+            // $verificarEOC = [$datosOC[0], $rucE];
+            // // $existeOC = $this->existeOC($verificarEOC);
+            // if($existeOC){
+            //     $OC = [$_POST,$idP, $rucE, $datosOC[8]];
+            //     $fila = $this->objregistroOCM->insertarOC($OC);
+            //     print_r($fila);
+            //     // $this->validarInsersionOC($fila);
+            // }else{
+            //     $_SESSION ['crearOC'] = "<script>alert('lo siento la orden de compra ".$datosOC[0]." ya existe.');</script>";
+            //     // header('location: ../view/user/registroOCV.php');
+            // }
         }else{
-            echo 'fase incorrecta';
+            $_SESSION['datosOC'] = $_POST;
+            $_SESSION['crearOC'] = "<script>alert('no se encontro OC datos incompletos.');</script>";
+            // header('location: ../view/user/registroOCV.php');
         }
     }
-    //validar estado de la orden de compra
-    private function validarEstadoOC($datosOC){
-        if(!empty($datosOC) && ($datosOC === 'P - PENDIENTE' || $datosOC === 'N - HABILITADO PARA TRANSMISION' || $datosOC === 'T - TRANSMITIDO' || $datosOC === 'A - APROBADO' || $datosOC === 'R - RECHAZADO' )){
-            $this->ordenCompra['estado'] = $datosOC[1];
-            echo ' estado correcta ';
+    //traer id proveedor
+    private function importarIDP($nombreP){
+        $filas =  $this->objregistroOCM->seleccionarP($nombreP); //nombreP
+        if($filas && isset($filas['IdProveedor'])){
+            $idProv = $filas['IdProveedor'];
+            return $idProv;
         }else{
-            echo ' estado incorrecto ';
+            echo 'no se enocntro';
+            $_SESSION ['crearOC'] = "<script>alert('no se encontro proveedor.');</script>";
+            // header('location: ../view/user/registroOCV.php');
         }
     }
-    // public function ordernCBasico($datosOC){
-    //     if(!empty($datosOC) && $datosOC[0] !== '' && $datosOC[1] !== '' && $datosOC[2] !== '' && $datosOC[3] !== '' && $datosOC[4] !== '' && $datosOC[5] !== '' && $datosOC[6] !== ''){
-    //         echo 'llegaste';
-    //     }
-    // }
+    //traer id ruc entidad
+    private function importarRUCE($nombreP){
+        $filas =  $this->objregistroOCM->seleccionarE($nombreP); //nombreP
+        if($filas && isset($filas['RUC'])){
+            $rucE = $filas['RUC'];
+            return $rucE;
+        }else{
+            $_SESSION['crearOC'] = "<script>alert('no se encontro datos entidad');</script>";
+            // header('location: ../view/user/registroOCV.php');
+        }
+    }
+    //validar pdf
+    public function validarPDF($archivo){
+        // Verifica si el archivo existe
+        if (!file_exists($archivo['tmp_name'])) {
 
-    private function almacenarOC(){
+            $_SESSION ['crearOC'] = "<script>alert('archivo pdf no existe');</script>";
+            throw new Exception("no es un pdf.");
+            header('location: ../view/user/registroOCV.php');
+        }
+        // Obtiene el tipo MIME del archivo
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        if ($finfo) {
+            $mimeType = finfo_file($finfo, $archivo['tmp_name']);
+            finfo_close($finfo);
+        } else {
+            throw new Exception("No se pudo determinar el tipo MIME del archivo.");
+        }
+        // Verifica si el archivo es un PDF
+        if ($mimeType !== 'application/pdf') {
+            throw new Exception("El archivo no es un PDF.");
+        }
+        // Obtiene el contenido del archivo
+        $contenidoPDF = file_get_contents($archivo['tmp_name']);
+        $datos = [$contenidoPDF, true];
+        return $datos;
+    }
+    //verificar existencia de orden compra
+    private function existeOC($datosOC){
+        $filas =  $this->objregistroOCM->selccionarOC($datosOC); 
+        if($filas ){
+            return false;
+        }else{
+            return true;
+        }
+    }
+    //insertar orden de compra
+    private function validarInsersionOC($fila){
+        if($fila){
+            $_SESSION ['crearOC'] = "<script>alert('se inserto correctamente la orden de compra');</script>";
+            // session_destroy();
+            $_SESSION['datosOC'] = '';
+            // header('location: ../view/user/registroOCV.php');
+        }else{
+            $_SESSION ['crearOC'] = "<script>alert('lo siento hubo un error a la hora de insertar la OC');</script>";
+            // header('location: ../view/user/registroOCV.php');
+        }
+    }
+    //mostrar lista obciones de entidades y proveedores
+    public function mostrarOpciones(){
+        $filas = $this->objregistroOCM->mostrarP();
+        // Obtener solo los nombres de las empresas
+        $empresas = array_map(function($empresa) {
+            return $empresa['Empresa'];
+        }, $filas[0]);
 
+        // Obtener solo los nombres de las entidades
+        $entidades = array_map(function($entidad) {
+            return $entidad['Entidad'];
+        }, $filas[1]);
+        $_SESSION['empresas'] = $empresas;
+        $_SESSION['entidades'] = $entidades;
+        // header('location: ../view/user/registroOCV.php');
+        // Imprimir los resultados
     }
 }
-$datosOC = ['COMPROMISO','P - PENDIENTE'];
-// $datosOCB = ['nOC', 'fecha', 'mostoA', 'unidadEjecutora', 'expeSiaf', 'nGuiaRemision', 'nFacElectronica'];
-$objRegistroOC->validarFaseOC($datos);
-// $objRegistroOC->ordernCBasico($datosOCB);
-
+$objregistroOCController = new registroOCController();
+$objregistroOCController->mostrarOpciones();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['OCpdf'])) {
+    try {
+        $PDF = $_FILES["OCpdf"]['name']; 
+        $datosOC = [$_POST['numeroOC'], $_POST['montoA'], $_POST['expeS'], $_POST['numeroG'], $_POST['numeroF'],$_POST['unidadEje'], $_POST["fechaI"], $_POST["fechaV"], $_POST['fase'], $PDF, $_POST["estado"], $_POST["entidad"], $_POST["proveedor"], 'pdf', $_POST['observacionOC']];
+        $objregistroOCController->validarOC($datosOC);
+    } catch (Exception $e) {
+        echo "Error: " . $e->getMessage();
+    }
+} else {
+    echo "No se ha subido ningún archivo.";
+}
 ?>
