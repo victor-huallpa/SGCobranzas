@@ -11,10 +11,11 @@ class registrarEC{
     }
     public function validardatosE(){
         if(!empty($this->datosE[0]) && !empty($this->datosE[1]) && !empty($this->datosE[2]) && !empty($this->datosE[3]) && !empty($this->datosE[4]) && !empty($this->datosE[5])){
+            print_r($this->datosE);
             if($this->varificarE($this->datosE[2])){
                 $_SESSION['datosE'] = $_POST;
                 $_SESSION ['crearE'] = "<script>alert('esta entidad ya existe');</script>";
-                header('location: ../view/user/registrarEntidadV.php');
+                header('location: ../view/user/.php');
             }else{
                 $datosJA = [$this->datosE[3],$this->datosE[4],$this->datosE[5]];
                 $fila = $this->validarJA($datosJA);
@@ -25,20 +26,20 @@ class registrarEC{
                         $this->insertarE($datosE);
                     }else{
                         $_SESSION ['crearE'] = "<script>alert('no se logor ingresar datos de jefe almacen');</script>";
-                        header('location: ../view/user/registrarEntidadV.php');               
+                        header('location: ../view/user/registroOC.php');               
                     }
                 }
                 else{
-                    // $_SESSION ['crearE'] = "<script>alert('existe jefe alamcen cambia a otro jefe de almacen.');</script>";
+                    $_SESSION ['crearE'] = "<script>alert('existe jefe alamcen cambia a otro jefe de almacen.');</script>";
                     $datosE = [$this->datosE[0],$this->datosE[1],$this->datosE[2],$fila];
                     $this->insertarE($datosE);
-                    // header('location: ../view/user/registrarEntidadV.php');
+                    header('location: ../view/user/registroOC.php');
                 }
             }
         }else{
             $_SESSION['datosE'] = $_POST;
             $_SESSION ['crearE'] = "<script>alert('llenar todos los campos para crear entidad.');</script>";
-            header('location: ../view/user/registrarEntidadV.php');
+            header('location: ../view/user/registroOC.php');
         }
     }
 
@@ -72,15 +73,15 @@ class registrarEC{
         $fila = $this->objRegistrarEM->insertarE($datosE);
         if($fila == 1){
             $_SESSION ['crearE'] = "<script>alert('Se agrego correctamente la entidad');</script>";
-            $_SESSION['datosE'] = '';
-            header('location: ../view/user/registrarEntidadV.php');
+            unset($_SESSION['datosE']);
+            header('location: ../view/user/registroOC.php');
         }else{
             $_SESSION ['crearE'] = "<script>alert('algo ocurrio al intenttar insertar datos de enitdad.');</script>";
-            header('location: ../view/user/registrarEntidadV.php');
+            header('location: ../view/user/registroOC.php');
         }
     }
 }
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['entidadR'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $objRegistrarE = new registrarEC();
         $objRegistrarE->validardatosE();

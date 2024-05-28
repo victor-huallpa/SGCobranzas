@@ -2,7 +2,7 @@
 session_start();
 if(isset($_SESSION['crearE'])){//mensaje
     echo $_SESSION['crearE'];
-    $_SESSION['crearE'] = '';
+    unset($_SESSION['crearE']);
 }else{
     echo 'llegaste aqui';
 }
@@ -23,7 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion']) && $_GET['acc
 <body>
     REGISTRAR ENTIDAD: </BR>
     <form action="../../controller/regsitrarEController.php" method="post">
-        <input type="text" name="nombreE" id="" placeholder="Nombre de la entidad" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['nombreE'])?$_SESSION['datosE']['nombreE']:'');?>"><br>
+        <input type="text" name="nombreE" id="" placeholder="Nombre de la entidad" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['nombreE'])?$_SESSION['datosE']['nombreE']:'');?>"> <br>
+
         <input type="text" name="direccion" id="" placeholder="Direccion" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['direccion'])?$_SESSION['datosE']['direccion']:'');?>"><br>
         <input type="number" name="rucE" id="" placeholder="RUC" min="10000000000" max="99999999999" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['rucE'])?$_SESSION['datosE']['rucE']:'');?>"> <br>
         <br>

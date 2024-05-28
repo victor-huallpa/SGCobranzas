@@ -1,3 +1,26 @@
+<?php
+include_once '../layouts/header.php'; 
+session_start();
+if(isset($_SESSION['crearOC'])){
+    echo $_SESSION['crearOC'];
+    // session_destroy();
+    unset($_SESSION['crearOC']);
+}
+if(isset($_SESSION['crearE'])){//mensaje
+    echo $_SESSION['crearE'];
+    unset($_SESSION['crearE']);
+}
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
+    if( $_GET['accion'] === 'proveedorS'){
+        header('Location: registrarProveedorV.php');
+        exit();
+    }elseif( $_GET['accion'] === 'entidadS'){
+        header('Location: registrarEntidadV.php');
+        exit();
+    }
+}
+
+?>		
 		<!-- Content page-->
 		<section class="full-box dashboard-contentPage">
 			<!-- NavBar -->
@@ -6,11 +29,11 @@
 					<li class="pull-left">
 						<a href="#!" class="btn-menu-dashboard"><i class="zmdi zmdi-more-vert"></i></a>
 					</li>
-					<li>
+					<!-- <li>
 						<a href="search.html" class="btn-search">
 							<i class="zmdi zmdi-search"></i>
 						</a>
-					</li>
+					</li> -->
 				</ul>
 			</nav>
 			
@@ -29,7 +52,7 @@
 						<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ORDEN DE COMPRA</h3>
 					</div>
 					<div class="panel-body">
-						<form>
+						<form action="../../controller/registroOCController.php" method="POST" enctype="multipart/form-data" accept="application/pdf">
 							<!-- DATOS ORDEN DE COMPRA-->
 							<fieldset>
 								<legend><i class="zmdi zmdi-library"></i> &nbsp; Información básica</legend>
@@ -38,80 +61,84 @@
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">Numero de Orden de Compra</label>
-												<input class="form-control" type="number" name="numeroOC" required min="1" max="999999">
+												<input class="form-control" type="number" name="numeroOC" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['numeroOC']) ? $_SESSION['datosOC']['numeroOC'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">Monto Adeudado</label>
-												<input class="form-control" type="number" name="monto" required min="1" max="999999">
+												<input class="form-control" type="text" name="montoA" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['montoA']) ? $_SESSION['datosOC']['montoA'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">Unidad Ejecutora</label>
-												<input class="form-control" type="number" name="UnidadEjecutora" required min="1" max="999999">
+												<input class="form-control" type="number" name="unidadEje" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['unidadEje']) ? $_SESSION['datosOC']['unidadEje'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">EXP SIAF</label>
-												<input class="form-control" type="number" name="siaf" required min="1" max="999999">
+												<input class="form-control" type="text" name="expeS" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['expeS']) ? $_SESSION['datosOC']['expeS'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">N° Guia de Remision</label>
-												<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="gremision" maxlength="30">
+												<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ-9-\- ]{1,30}" class="form-control" type="text" name="numeroG" maxlength="30" value="<?php echo isset($_SESSION['datosOC']['numeroG']) ? $_SESSION['datosOC']['numeroG'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">N° Factura Electronica</label>
-												<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="factura" maxlength="30">
+												<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ-9-\- ]{1,30}" class="form-control" type="text" name="numeroF" maxlength="30" value="<?php echo isset($_SESSION['datosOC']['numeroF']) ? $_SESSION['datosOC']['numeroF'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
-												<label class="control-label">Fase</label>
+												<label class="control-label">Sleccione Fase</label>
 												<select name="fase" class="form-control">
-													<option value="proveedor">COMPROMISO</option>
-													<option value="proveedor">DEVENGADO</option>
-													<option value="proveedor">GIRADO</option>
+													<option value=""></option>
+													<option value="COMPROMISO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'COMPROMISO') ? 'selected' : ''; ?>>COMPROMISO</option>
+													<option value="DEVENGADO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'DEVENGADO') ? 'selected' : ''; ?>>DEVENGADO</option>
+													<option value="GIRADO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'GIRADO') ? 'selected' : ''; ?>>GIRADO</option>
+													<option value="PAGADO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'PAGADO') ? 'selected' : ''; ?>>PAGADO</option>
 												</select>
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
-												<label class="control-label">Estados</label>
+												<label class="control-label">Sleccione Estados</label>
 												<select name="estado" class="form-control">
-													<option value="proveedor">P - PENDIENTE</option>
-													<option value="proveedor">N - HABILITADO PARA TRANSMISION</option>
-													<option value="proveedor">T - TRANSMITIDO</option>
-													<option value="proveedor">A - APROBADO</option>
-													<option value="proveedor">R - RECHAZADO</option>
+													<option value=""></option>
+													<option value="P" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'P') ? 'selected' : ''; ?>>P - PENDIENTE</option>
+													<option value="N" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'N') ? 'selected' : ''; ?>>N - HABILITADO PARA TRANSMISION</option>
+													<option value="T" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'T') ? 'selected' : ''; ?>>T - TRANSMITIDO</option>
+													<option value="A" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'A') ? 'selected' : ''; ?>>A - APROBADO</option>
+													<option value="R" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'R') ? 'selected' : ''; ?>>R - RECHAZADO</option>
 												</select>
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label>Fecha de Internado</label>
-												<input  class="form-control" type="date" name="fechaint" required="">
+												<input  class="form-control" type="date" name="fechaI" required="" value="<?php echo isset($_SESSION['datosOC']['fechaI']) ? $_SESSION['datosOC']['fechaI'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label>Fecha de Vencimiento</label>
-												<input  class="form-control" type="date" name="fechaven" required="">
+												<input  class="form-control" type="date" name="fechaV" required="" value="<?php echo isset($_SESSION['datosOC']['fechaV']) ? $_SESSION['datosOC']['fechaV'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<label class="control-label">Proveedor</label>
-												<select name="categoria-reg" class="form-control">
-													<option value="empresa1">Grupo Perusis S.A.C. </option>
-													<option value="empresa2">Mi panel S.A.C. </option>
-													<option value="empresa3">Open Store S.A.C. </option>
+												<label class="control-label">Seleccione Proveedor</label>
+												<select name="proveedor" class="form-control">
+													<option value=""></option>
+												<?php foreach ($_SESSION['empresas'] as $empresa): ?>
+													<option value="<?php echo htmlspecialchars($empresa); ?>" <?php echo (isset($_SESSION['datosOC']['proveedor']) && $_SESSION['datosOC']['proveedor'] == $empresa) ? 'selected' : ''; ?>><?php echo htmlspecialchars($empresa); ?></option>
+												<?php endforeach; ?>
 												</select>
 											</div>
 										</div>
@@ -126,8 +153,12 @@
 									<div class="row">
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<select name="categoria-reg" class="form-control">
-													<option value="empresa1">Ingresar Empresas</option>
+												<label class="control-label">Sleccione Entidad</label>
+												<select name="entidad" class="form-control">
+													<option value=""></option>
+												<?php foreach ($_SESSION['entidades'] as $entidad): ?>
+													<option value="<?php echo htmlspecialchars($entidad); ?>" <?php echo (isset($_SESSION['datosOC']['entidad']) && $_SESSION['datosOC']['entidad'] == $entidad) ? 'selected' : ''; ?>><?php echo htmlspecialchars($entidad); ?></option>
+												<?php endforeach; ?>
 												</select>
 											</div>
 										</div>
@@ -149,7 +180,7 @@
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
 												<label class="control-label">Observaciones</label>
-												<textarea name="observaciones" class="form-control" rows="3"></textarea>
+												<textarea name="observacionOC" class="form-control" rows="3"><?php echo isset($_SESSION['datosOC']['observacionOC']) ? $_SESSION['datosOC']['observacionOC'] : ''; ?></textarea>
 											</div>
 										</div>
 									</div>
@@ -162,7 +193,7 @@
 								<div class="col-xs-12">
 									<div class="form-group">
 										<span class="control-label">PDF</span>
-										<input type="file" name="pdf-reg" accept=".pdf">
+										<input type="file" name="OCpdf" accept=".pdf">
 										<div class="input-group">
 											<input type="text" readonly="" class="form-control" placeholder="Elija el PDF...">
 											<span class="input-group-btn input-group-sm">
@@ -195,7 +226,7 @@
 							<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ENTIDAD</h3>
 						</div>
 						<div class="panel-body">
-							<form>
+							<form action="../../controller/regsitrarEController.php" method="post">
 								<!-- DATOS ENTIDAD-->
 								<fieldset>
 									<legend><i class="zmdi zmdi-labels"></i> &nbsp; Complete los Datos</legend>
@@ -205,7 +236,7 @@
 												<div class="form-group label-floating">
 													<label class="control-label">Nombre Entidad</label>
 													<div class="form-group label-floating">
-														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,60}" class="form-control" type="text" name="entidad" maxlength="60">
+														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ-9-\°.,: ]{1,60}" class="form-control" type="text" name="nombreE" maxlength="60" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['nombreE'])?$_SESSION['datosE']['nombreE']:'');?>">
 													</div>
 												</div>
 											</div>
@@ -213,7 +244,7 @@
 												<div class="form-group label-floating">
 													<label class="control-label">RUC</label>
 													<div class="form-group label-floating">
-														<input class="form-control" type="number" name="ruc" max="11" required>
+														<input class="form-control" type="number" name="rucE" min="10000000000" max="99999999999" required value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['rucE'])?$_SESSION['datosE']['rucE']:'');?>">
 													</div>
 												</div>
 											</div>
@@ -221,15 +252,24 @@
 												<div class="form-group label-floating">
 													<label class="control-label">Direccion</label>
 													<div class="form-group label-floating">
-														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="direccionentidad" maxlength="30">
+														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ-9\°.,-:; ]{1,30}" class="form-control" type="text" name="direccion" maxlength="30" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['direccion'])?$_SESSION['datosE']['direccion']:'');?>">
+													</div>
+												</div>
+											</div>
+											
+											<div class="col-xs-12 col-sm-6">
+												<div class="form-group label-floating">
+													<label class="control-label">Nombres Jefe de Almacen</label>
+													<div class="form-group label-floating">
+														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="nombreJA" maxlength="30" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['nombreJA'])?$_SESSION['datosE']['nombreJA']:'');?>">
 													</div>
 												</div>
 											</div>
 											<div class="col-xs-12 col-sm-6">
 												<div class="form-group label-floating">
-													<label class="control-label">Nombres y Apellidos Jefe de Almacen</label>
+													<label class="control-label">Apellidos Jefe de Almacen</label>
 													<div class="form-group label-floating">
-														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="nombreJA" maxlength="30">
+														<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="apellidoJA" maxlength="30" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['apellidoJA'])?$_SESSION['datosE']['apellidoJA']:'');?>">
 													</div>
 												</div>
 											</div>
@@ -237,7 +277,7 @@
 												<div class="form-group label-floating">
 													<label class="control-label">Celular Jefe de Almacen</label>
 													<div class="form-group label-floating">
-														<input class="form-control" type="number" name="celularJE" min="1" max="9">
+														<input class="form-control" type="number" name="celular" min="100000000" max="999999999" value="<?php echo htmlspecialchars(isset($_SESSION['datosE']['celular'])?$_SESSION['datosE']['celular']:'');?>">
 													</div>
 												</div>
 											</div>
@@ -253,3 +293,4 @@
 				</div>
 			</div>
 		</div>
+<?php include_once '../layouts/footer.php'; ?>

@@ -13,9 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
         header('Location: registrarEntidadV.php');
         exit();
     }
-    // Es recomendable usar exit() después de header() para detener el script
 }
-
 
 ?>
 <?php ?>
@@ -30,17 +28,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
     <form action="../../controller/registroOCController.php" method="post" enctype="multipart/form-data" accept="application/pdf">
     <?php if(true){?>
         .<input type="number" name="numeroOC" placeholder="numero oc" value="<?php echo isset($_SESSION['datosOC']['numeroOC']) ? $_SESSION['datosOC']['numeroOC'] : ''; ?>">
+
         <input type="text" name="montoA" placeholder="monto adeudo" value="<?php echo isset($_SESSION['datosOC']['montoA']) ? $_SESSION['datosOC']['montoA'] : ''; ?>">
+
         <input type="text" name="expeS" placeholder="expe siaf" value="<?php echo isset($_SESSION['datosOC']['expeS']) ? $_SESSION['datosOC']['expeS'] : ''; ?>">
+
         <input type="text" name="numeroG" placeholder="numero guia" value="<?php echo isset($_SESSION['datosOC']['numeroG']) ? $_SESSION['datosOC']['numeroG'] : ''; ?>">
+
         <input type="text" name="numeroF" placeholder="n° factura" value="<?php echo isset($_SESSION['datosOC']['numeroF']) ? $_SESSION['datosOC']['numeroF'] : ''; ?>">
         <input type="number" name="unidadEje" placeholder="unidad ejecutora" value="<?php echo isset($_SESSION['datosOC']['unidadEje']) ? $_SESSION['datosOC']['unidadEje'] : ''; ?>">
         <br> fecha internamiento <br>
         <input type="date" name="fechaI" placeholder="fecha internamiento" value="<?php echo isset($_SESSION['datosOC']['fechaI']) ? $_SESSION['datosOC']['fechaI'] : ''; ?>">
+
         <br> fecha vencimiento <br>
         <input type="date" name="fechaV" placeholder="fecha vencimiento" value="<?php echo isset($_SESSION['datosOC']['fechaV']) ? $_SESSION['datosOC']['fechaV'] : ''; ?>">
         <br>
         fase <br>
+
         <select name="fase">
             <option value="" selected>[seleccionar fase]</option>
             <option value="COMPROMISO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'COMPROMISO') ? 'selected' : ''; ?>>COMPROMISO</option>
@@ -48,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
             <option value="GIRADO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'GIRADO') ? 'selected' : ''; ?>>GIRADO</option>
         </select>
         <br>
+
         estado <br>
         <select name="estado">
             <option value="" selected>[seleccionar estado]</option>
@@ -57,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
             <option value="A" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'A') ? 'selected' : ''; ?>>A - APROBADO</option>
             <option value="R" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'R') ? 'selected' : ''; ?>>R - RECHAZADO</option>
         </select>
+
         <br> entidad <br>
         <select name="entidad">
             <option value="" selected>[seleccionar entidad]</option>
@@ -65,6 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
         <?php endforeach; ?>
         </select> <a href="?accion=entidadS">añadir entidad</a>
         <br>
+        
         PROVEEDOR <br>
         <select name="proveedor">
             <option value="" selected>[seleccionar proveedor]</option>

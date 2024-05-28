@@ -12,7 +12,7 @@ class registroOCController{
     function __construct(){
         $this->objregistroOCM = new registroOCM();
     }
-
+    //validar datos ingresados por el insert
     public function validarOC($datosOC){
         if(!empty($datosOC[0]) && !empty($datosOC[1]) && !empty($datosOC[2]) && !empty($datosOC[3]) && !empty($datosOC[4]) && !empty($datosOC[5]) && !empty($datosOC[6]) && !empty($datosOC[7]) && !empty($datosOC[8]) && !empty($datosOC[9]) && !empty($datosOC[10]) && !empty($datosOC[11])){
             $_SESSION['datosOC'] = $_POST;
@@ -32,16 +32,16 @@ class registroOCController{
                     $this->validarInsersionOC($fila);
                 }else{
                     $_SESSION ['crearOC'] = "<script>alert('lo siento la orden de compra ".$datosOC[0]." ya existe.');</script>";
-                    header('location: ../view/user/registroOCV.php');
+                    header('location: ../view/user/registroOC.php');
                 }
             }else{
                     $_SESSION ['crearOC'] = "<script>alert('El archivo que introduciste no es compatible');</script>";
-                    header('location: ../view/user/registroOCV.php');
+                    header('location: ../view/user/registroOC.php');
             }
         }else{
             $_SESSION['datosOC'] = $_POST;
             $_SESSION['crearOC'] = "<script>alert('Datos incompletos, llene todods los campos.');</script>";
-            header('location: ../view/user/registroOCV.php');
+            header('location: ../view/user/registroOC.php');
         }
     }
     //traer id proveedor
@@ -64,7 +64,7 @@ class registroOCController{
             return $rucE;
         }else{
             $_SESSION['crearOC'] = "<script>alert('no se encontro datos entidad');</script>";
-            header('location: ../view/user/registroOCV.php');
+            header('location: ../view/user/registroOC.php');
         }
     }
     //validar pdf
@@ -74,7 +74,7 @@ class registroOCController{
 
             $_SESSION ['crearOC'] = "<script>alert('archivo pdf no existe');</script>";
             throw new Exception("no es un pdf.");
-            header('location: ../view/user/registroOCV.php');
+            header('location: ../view/user/registroOC.php');
         }
         // Obtiene el tipo MIME del archivo
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
@@ -103,10 +103,10 @@ class registroOCController{
         if($fila){
             $_SESSION ['crearOC'] = "<script>alert('se inserto correctamente la orden de compra');</script>";
             unset($_SESSION['datosOC'] );
-            header('location: ../view/user/registroOCV.php');
+            header('location: ../view/user/registroOC.php');
         }else{
             $_SESSION ['crearOC'] = "<script>alert('lo siento hubo un error a la hora de insertar la OC');</script>";
-            header('location: ../view/user/registroOCV.php');
+            header('location: ../view/user/registroOC.php');
         }
     }
     //mostrar lista obciones de entidades y proveedores
