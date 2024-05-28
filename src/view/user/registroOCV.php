@@ -3,9 +3,7 @@ session_start();
 if(isset($_SESSION['crearOC'])){
     echo $_SESSION['crearOC'];
     // session_destroy();
-    $_SESSION['crearOC'] = '';
-}else{
-    echo 'llegaste aqui';
+    unset($_SESSION['crearOC']);
 }
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
     if( $_GET['accion'] === 'proveedorS'){
@@ -31,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 <body>
     <form action="../../controller/registroOCController.php" method="post" enctype="multipart/form-data" accept="application/pdf">
     <?php if(true){?>
-        <input type="number" name="numeroOC" placeholder="numero oc" value="<?php echo isset($_SESSION['datosOC']['numeroOC']) ? $_SESSION['datosOC']['numeroOC'] : ''; ?>">
+        .<input type="number" name="numeroOC" placeholder="numero oc" value="<?php echo isset($_SESSION['datosOC']['numeroOC']) ? $_SESSION['datosOC']['numeroOC'] : ''; ?>">
         <input type="text" name="montoA" placeholder="monto adeudo" value="<?php echo isset($_SESSION['datosOC']['montoA']) ? $_SESSION['datosOC']['montoA'] : ''; ?>">
         <input type="text" name="expeS" placeholder="expe siaf" value="<?php echo isset($_SESSION['datosOC']['expeS']) ? $_SESSION['datosOC']['expeS'] : ''; ?>">
         <input type="text" name="numeroG" placeholder="numero guia" value="<?php echo isset($_SESSION['datosOC']['numeroG']) ? $_SESSION['datosOC']['numeroG'] : ''; ?>">

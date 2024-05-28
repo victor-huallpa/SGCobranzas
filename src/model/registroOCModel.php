@@ -56,7 +56,7 @@ class registroOCM{
             $sql = "INSERT INTO OrdenesCompra VALUES (NULL, :numeroOC, :ruc, :Estado, :Fase, :RegistroSIAF, :MontoAdeudo, :UnidadEjecutora, :GuiaRemision, :Factura, :pdf, :fechaE, :fechV, :idProveedor, :descripcion);";
             $this->consulta = $this->objconnection->prepare($sql);
             $this->consulta->bindParam(':numeroOC', $datosOC[0]['numeroOC'], PDO::PARAM_INT);
-            $this->consulta->bindParam(':ruc', $datosOC[], PDO::PARAM_INT);
+            $this->consulta->bindParam(':ruc', $datosOC[2], PDO::PARAM_INT);
             $this->consulta->bindParam(':Estado', $datosOC[0]['estado']);
             $this->consulta->bindParam(':Fase', $datosOC[0]['fase']);
             $this->consulta->bindParam(':RegistroSIAF', $datosOC[0]['expeS']);
