@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj</title>
+</head>
+<body>
+    <svg id="noise-svg">
+        <filter id="noisefilter">
+            <feTurbulence type="gractalNoise" baseFrequency="1.5"/> 
+        </filter>
+    </svg>
+    <div class="clock off">
+        <div class="shadow"></div>
+        <div class="base-container"></div>
+    </div>
+</body>
+</html>

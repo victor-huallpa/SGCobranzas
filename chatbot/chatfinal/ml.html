@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computadora Precio Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Predicción de Precio de Computadora</h1>
+        <div class="input-container">
+            <label for="brand">Marca:</label>
+            <select id="brand">
+                <option value="HP">HP</option>
+                <option value="Dell">Dell</option>
+                <option value="Lenovo">Lenovo</option>
+                <!-- Agregar más marcas si es necesario -->
+            </select>
+
+            <label for="processor">Procesador:</label>
+            <select id="processor">
+                <option value="Intel i3">Intel i3</option>
+                <option value="Intel i5">Intel i5</option>
+                <option value="Intel i7">Intel i7</option>
+                <!-- Agregar más procesadores si es necesario -->
+            </select>
+
+            <label for="ram">RAM (GB):</label>
+            <select id="ram">
+                <option value="4">4</option>
+                <option value="8">8</option>
+                <option value="16">16</option>
+                <option value="32">32</option>
+            </select>
+            
+            <label for="storage">Almacenamiento (GB):</label>
+            <input type="number" id="storage">
+
+            <label for="motherboard">Placa Madre:</label>
+            <select id="motherboard">
+                <option value="Estándar">Estándar</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Workstation">Workstation</option>
+                <!-- Agregar más tipos de placas madre si es necesario -->
+            </select>
+
+            <label for="gpu">Tarjeta Gráfica:</label>
+            <select id="gpu">
+                <option value="Nvidia GTX 1650">Nvidia GTX 1650</option>
+                <option value="Nvidia GTX 1660">Nvidia GTX 1660</option>
+                <option value="Nvidia RTX 2060">Nvidia RTX 2060</option>
+                <!-- Agregar más tarjetas gráficas si es necesario -->
+            </select>
+
+            <label for="keyboard">Teclado:</label>
+            <select id="keyboard">
+                <option value="Incluido">Incluido</option>
+                <option value="No Incluido">No Incluido</option>
+            </select>
+
+            <label for="mouse">Mouse:</label>
+            <select id="mouse">
+                <option value="Incluido">Incluido</option>
+                <optgroup label="Modelos de Mouse">
+                    <option value="Logitech G502">Logitech G502</option>
+                    <option value="Razer DeathAdder">Razer DeathAdder</option>
+                    <option value="Corsair M65">Corsair M65</option>
+                    <!-- Agrega más modelos según sea necesario -->
+                </optgroup>
+                <option value="No Incluido">No Incluido</option>
+            </select>
+            
+
+            <label for="screen">Pantalla:</label>
+            <select id="screen">
+                <option value="Sin Pantalla">Sin Pantalla</option>
+                <option value="11.6 Pulgadas">11.6 Pulgadas</option>
+                <option value="13.3 Pulgadas">13.3 Pulgadas</option>
+                <option value="14 Pulgadas">14 Pulgadas</option>
+                <option value="15 Pulgadas">15 Pulgadas</option>
+                <option value="15.6 Pulgadas">15.6 Pulgadas</option>
+                <option value="17.3 Pulgadas">17.3 Pulgadas</option>
+                <option value="21.5 Pulgadas">21.5 Pulgadas</option>
+                <!-- Puedes agregar más opciones según las pulgadas estándar -->
+            </select>
+        </div>
+        <div class="button-container">
+            <button onclick="calcularPrecio()">Calcular Precio</button>
+            <span id="output"></span> <!-- Aquí se mostrará la respuesta -->
+        </div>
+    </div>
+    <button class="fixed-button" onclick="window.location.href = 'https://ecotec123.000webhostapp.com/';">Regresar</button>
+    <script src="ml.js"></script>
+</body>
+</html>

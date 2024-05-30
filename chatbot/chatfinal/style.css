@@ -1,0 +1,88 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f8ff; /* Celeste */
+}
+
+.chat-container {
+    max-width: 500px;
+    margin: 20px auto;
+    border: 2px solid #add8e6; /* Azul Claro */
+    border-radius: 10px;
+    position: relative;
+}
+
+.chat-box {
+    padding: 10px;
+    overflow-y: auto; /* Habilitamos el scroll vertical */
+    max-height: 300px; /* Establecemos una altura máxima para el contenedor */
+    background-color: #d8eafd; /* Azul pálido */
+    display: flex;
+    flex-direction: column; /* Alineamos los mensajes en una columna */
+}
+
+.input-container {
+    width: calc(100% - 4px); /* Ancho igual al del cuadro de diálogo */
+    max-width: 500px; /* Máximo ancho igual al del cuadro de diálogo */
+    margin: 0 auto; /* Centrar el contenedor de entrada */
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #c7e1f7; /* Celeste pálido */
+    border-radius: 10px;
+    margin-top: 10px; /* Espacio entre el cuadro de entrada y los mensajes */
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #85a5d1; /* Azul suave */
+    color: white;
+}
+
+button:hover {
+    background-color: #a5b9cd; /* Azul más claro */
+}
+.message {
+    background-color: #b3e0ff; /* Celeste claro para mensajes */
+    border-radius: 10px;
+    margin-bottom: 10px; /* Espacio entre los mensajes */
+}
+
+.message.user {
+    background-color: #c1ffc1; /* Verde suave para mensajes del usuario */
+    align-self: flex-end; /* Alineamos los mensajes del usuario a la derecha */
+}
+
+.message.bot {
+    background-color: #8ac6ff; /* Celeste más opaco para mensajes del bot */
+}
+.back-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+.back-btn button {
+    background-color: #85a5d1; /* Azul suave */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.back-btn button:hover {
+    background-color: #a5b9cd; /* Azul más claro */
+}

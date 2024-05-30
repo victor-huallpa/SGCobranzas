@@ -1,0 +1,98 @@
+/* Estilos CSS */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f8ff; /* Celeste */
+}
+
+.container {
+    max-width: 500px;
+    margin: 20px auto;
+    border: 2px solid #add8e6; /* Azul Claro */
+    border-radius: 10px;
+    padding: 20px;
+    background-color: #f0f8ff; /* Celeste */
+}
+
+h1 {
+    text-align: center;
+    color: #4682b4; /* Azul Acero */
+}
+.input-container,
+.botn_mostrar {
+    display: flex;
+    align-items: center; /* Alinea verticalmente los elementos */
+}
+.input-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.input-container input[type="number"] {
+    width: 91.5%;
+    padding: 10px;
+    border: 1px solid #4682b4; /* Azul Acero */
+    border-radius: 5px;
+    background-color: #add8e6; /* Azul Claro */
+    color: #333;
+    font-size: 16px; /* Tamaño de fuente igual a los demás campos */
+}
+
+.input-container label {
+    font-weight: bold;
+    color: #4682b4; /* Azul Acero */
+}
+
+.input-container select,
+.input-container input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #4682b4; /* Azul Acero */
+    border-radius: 5px;
+    background-color: #add8e6; /* Azul Claro */
+    color: #333;
+}
+
+.input-container select:focus,
+.input-container input[type="text"]:focus {
+    outline: none;
+    border-color: #5f9ea0; /* Azul Cadete */
+}
+
+.button-container {
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    height: 50px; /* Ajusta la altura según tus necesidades */
+    background: #9db5c9;
+    text-align: left; /* Cambia la alineación a la izquierda */
+    margin-top: 20px;
+}
+
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #4682b4; /* Azul Acero */
+    color: white;
+}
+
+button:hover {
+    background-color: #5f9ea0; /* Azul Cadete */
+}
+
+#output {
+    display: block;
+    text-align: right;
+    margin-left: auto; /* Mueve el elemento hacia la derecha */
+    margin-top: 0; /* Elimina el margen superior para alinear verticalmente */
+}
+
+.fixed-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
