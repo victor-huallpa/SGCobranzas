@@ -1,6 +1,6 @@
 <?php
 require_once "../model/registroOCModel.php";
-require_once "registroPController.php";
+// require_once "registroPController.php";
 require_once "regsitrarEController.php";
 session_start();
 // session_destroy();
@@ -123,12 +123,15 @@ class registroOCController{
         }, $filas[1]);
         $_SESSION['empresas'] = $empresas;
         $_SESSION['entidades'] = $entidades;
-        // header('location: ../view/user/registroOCV.php');
+        // $_SESSION['mostarD'] = 'mostrarO';
+        header('location: ../view/user/registroOC.php');
         // Imprimir los resultados
     }
 }
 $objregistroOCController = new registroOCController();
-$objregistroOCController->mostrarOpciones();
+if(isset($_SESSION['mostrarD']) && $_SESSION['mostrarD'] == 'mostrarD'){
+    $objregistroOCController->mostrarOpciones();
+} 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['OCpdf'])) {
     try {
         $PDF = $_FILES["OCpdf"]['name']; 
@@ -137,7 +140,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['OCpdf'])) {
     } catch (Exception $e) {
         echo "Error: " . $e->getMessage();
     }
-} else {
-    echo "No se ha subido ningún archivo.";
 }
 ?>

@@ -1,7 +1,6 @@
 <?php
 session_start();
 echo 'nose'.$_SESSION['usuarioL'];
-
 include_once '../src/view/layouts/header.php'; 
 ?>
 	<!-- Content page-->

@@ -1,6 +1,12 @@
 <?php
 include_once '../layouts/header.php'; 
 session_start();
+if($_SESSION['mostrarD'] ==='mostrarD' && isset($_SESSION['mostrarD'])){
+	unset($_SESSION['mostarD']);
+}else{
+	$_SESSION['mostrarD'] = 'mostrarD';
+	header('location: ../../controller/registroOCController.php');
+}
 if(isset($_SESSION['crearOC'])){
     echo $_SESSION['crearOC'];
     // session_destroy();
@@ -45,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 				<p class="lead">Ingrese aqui la nueva orden de compra</p>
 			</div>
 			
-			<!-- Panel nueva OC -->
+			<!-- Panel nueva OC -->registroOCController
 			<div class="container-fluid">
 				<div class="panel panel-success">
 					<div class="panel-heading">
