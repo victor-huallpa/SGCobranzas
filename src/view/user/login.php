@@ -1,9 +1,13 @@
 <?php 
 session_start();
-if ($_SESSION['mensaje'] === 'imprimir'): 
+if ($_SESSION['mensaje'] === 'imprimir'){
 	echo "<script> alert('usuario o contraseña incorrecto');</script>"; 
 	$_SESSION['mensaje'] = '';
-endif; 
+}
+if (!empty($_SESSION ['mensajeSecion'])){
+	echo $_SESSION ['mensajeSecion'];
+	unset($_SESSION ['mensajeSecion']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">

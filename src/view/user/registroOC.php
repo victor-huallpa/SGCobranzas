@@ -1,6 +1,12 @@
 <?php
-include_once '../layouts/header.php'; 
 session_start();
+include_once "../layouts/header.php";
+//inisiar session validar
+if(empty($_SESSION['usuarioL'])){
+    $_SESSION['validar'] = 'logion';
+    header('location: ../../controller/cotrollerSession.php');
+	exit();
+}
 if($_SESSION['mostrarD'] ==='mostrarD' && isset($_SESSION['mostrarD'])){
 	unset($_SESSION['mostarD']);
 }else{

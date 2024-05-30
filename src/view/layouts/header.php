@@ -1,7 +1,6 @@
 <?php
 session_start();
-echo 'nose'.$_SESSION['usuarioL'];
-
+// echo 'nose'.$_SESSION['usuarioL'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -25,9 +24,7 @@ echo 'nose'.$_SESSION['usuarioL'];
 				<figure class="full-box">
 					<img src="/SGCobranzas/public/assets/avatars/AdminMaleAvatar.png" alt="UserIcon">
 					<figcaption class="text-center text-titles">
-					<?php if (isset($_SESSION['usuarioL'])):
-						echo $_SESSION['usuarioL'];
-					endif; ?>
+					<?php echo htmlspecialchars( isset($_SESSION['usuarioL']) ?  $_SESSION['usuarioL'] : 'PeruSis');?>
 					</figcaption>
 				</figure>
 				<!-- <ul class="full-box list-unstyled text-center">
@@ -64,7 +61,7 @@ echo 'nose'.$_SESSION['usuarioL'];
 							<a href="/SGCobranzas/src/view/user/registroOC.php"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Registrar OC</a>
 						</li>
 						<li>
-							<a href="search.html"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Modificar OC</a>
+							<a href="/SGCobranzas/src/view/user/modificarOC.php"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Modificar OC</a>
 						</li>
 						<li>
 							<a href="#"><i class="zmdi zmdi-labels zmdi-hc-fw"></i> Generar Reporte de OC</a>
@@ -77,15 +74,15 @@ echo 'nose'.$_SESSION['usuarioL'];
 					</a>
 					<ul class="list-unstyled full-box">
 						<li>
-							<a href="admin.html"><i class="zmdi zmdi-account zmdi-hc-fw"></i> Administradores</a>
+							<a href="#"><i class="zmdi zmdi-account zmdi-hc-fw"></i> Administradores</a>
 						</li>
 						<li>
-							<a href="client.html"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i> Clientes</a>
+							<a href="#"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i> Clientes</a>
 						</li>
 					</ul>
 				</li>
 				<li>
-					<a href="catalog.html">
+					<a href="#">
 						<i class="zmdi zmdi-book-image zmdi-hc-fw"></i> Catalogo
 					</a>
 				</li>
