@@ -25,7 +25,7 @@ CREATE TABLE `OrdenesCompra` (--registrar hecho
   `GuiaRemision` VARCHAR(100) NOT NULL,
   `Factura` VARCHAR(100) NOT NULL,
   `PDF`  LONGBLOB NOT NULL,
-  `FechaEmicion` DATE NOT NULL,
+  `FechaInterna` DATE NOT NULL,
   `FechaVencimiento` DATE NOT NULL,
   `IdProveedor` INT NOT NULL COMMENT 'llave foranea de IdProveedor TB Proveedores',
   `Descripcion` VARCHAR COMMENT 'campo opcional para llenar'
@@ -46,7 +46,7 @@ CREATE TABLE `ReportesCobranzas` (
   `IdReporte` int AUTO_INCREMENT PRIMARY KEY,
   `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersona TB Personas',
   `idOC` int NOT NULL COMMENT 'llave foranea de idOC TB OrdenesCompra',
-  `FechaReporte` date
+  `FechaReporte` DATETIME NOT NULL COMMENT 'Fecha y hora del reporte'
 );
 CREATE TABLE `Proveedores` (--registro hecho
   `IdProveedor` int AUTO_INCREMENT NOT NULL PRIMARY KEY,
@@ -89,7 +89,7 @@ ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesComp
       oc.UnidadEjecutora,
       oc.GuiaRemision,
       oc.Factura,
-      oc.FechaEmicion,
+      oc.FechaInterna,
       oc.FechaVencimiento,
       e.Entidad,
       e.Direccion AS DireccionEntidad,
@@ -143,7 +143,7 @@ ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesComp
       UnidadEjecutora,
       GuiaRemision,
       Factura,
-      FechaEmicion,
+      FechaInterna,
       FechaVencimiento,
       IdProveedor,
       Descripcion

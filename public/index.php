@@ -1,8 +1,11 @@
 <?php
 session_start();
-// echo 'nose'.$_SESSION['usuarioL'];
 include_once '../src/view/layouts/header.php'; 
+if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] !== 'mostrarOC'){
+	header('location: ../src/controller/indexController.php');
+}
 ?>
+
 	<!-- Content page-->
 	<section class="full-box dashboard-contentPage">
 		<!-- NavBar -->
@@ -26,22 +29,9 @@ include_once '../src/view/layouts/header.php';
 			</div>
 		</div>
 		<div class="full-box text-center" style="padding: 30px 10px;">
-			<article class="full-box tile">
-				<div class="full-box tile-title text-center text-titles text-uppercase">
-					Municipalidad de Puno OC 345
-				</div>
-				
-			</article>
-			<article class="full-box tile">
-				<div class="full-box tile-title text-center text-titles text-uppercase">
-					Municipalidad de Puno OC 345
-				</div>				
-			</article>
-			<article class="full-box tile">
-				<div class="full-box tile-title text-center text-titles text-uppercase">
-					Municipalidad de Puno OC 345
-				</div>
-			</article>
+			<?php
+				echo $_SESSION['ordenCV'];
+			?>
 		</div>
 		<div class="container-fluid">
 			<div class="page-header">
@@ -66,6 +56,7 @@ include_once '../src/view/layouts/header.php';
 								</tr>
 							</thead>
 							<tbody>
+								<!-- filas que se muestran -->
 								<tr>
 									<td>1</td>
 									<td>Rainer</td>

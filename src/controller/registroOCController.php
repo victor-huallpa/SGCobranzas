@@ -109,7 +109,7 @@ class registroOCController{
             header('location: ../view/user/registroOC.php');
         }
     }
-    //mostrar lista obciones de entidades y proveedores
+    //mostrar lista opciones de entidades y proveedores
     public function mostrarOpciones(){
         $filas = $this->objregistroOCM->mostrarP();
         // Obtener solo los nombres de las empresas
@@ -134,8 +134,9 @@ if(isset($_SESSION['mostrarD']) && $_SESSION['mostrarD'] == 'mostrarD'){
 } 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['OCpdf'])) {
     try {
+        $fechaV = date("Y-m-d", strtotime($_POST["fechaI"]."+ 30 days")); 
         $PDF = $_FILES["OCpdf"]['name']; 
-        $datosOC = [$_POST['numeroOC'], $_POST['montoA'], $_POST['expeS'], $_POST['numeroG'], $_POST['numeroF'],$_POST['unidadEje'], $_POST["fechaI"], $_POST["fechaV"], $_POST['fase'], $PDF, $_POST["estado"], $_POST["entidad"], $_POST["proveedor"], $_POST['observacionOC']];
+        $datosOC = [$_POST['numeroOC'], $_POST['montoA'], $_POST['expeS'], $_POST['numeroG'], $_POST['numeroF'],$_POST['unidadEje'], $_POST["fechaI"], $fechaV, $_POST['fase'], $PDF, $_POST["estado"], $_POST["entidad"], $_POST["proveedor"], $_POST['observacionOC']];
         $objregistroOCController->validarOC($datosOC);
     } catch (Exception $e) {
         echo "Error: " . $e->getMessage();

@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 			
 			<!-- Panel nueva OC -->registroOCController
 			<div class="container-fluid">
-				<div class="panel panel-success">
+				<div class="panel panel-danger">
 					<div class="panel-heading">
 						<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ORDEN DE COMPRA</h3>
 					</div>
@@ -138,13 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
-											<div class="form-group label-floating">
-												<label>Fecha de Vencimiento</label>
-												<input  class="form-control" type="date" name="fechaV" required="" value="<?php echo isset($_SESSION['datosOC']['fechaV']) ? $_SESSION['datosOC']['fechaV'] : ''; ?>">
-											</div>
-										</div>
-										<div class="col-xs-12">
-											<div class="form-group label-floating">
+											<div class="form-group ">
 												<label class="control-label">Seleccione Proveedor</label>
 												<select name="proveedor" class="form-control">
 													<option value=""></option>
@@ -175,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 											</div>
 										</div>
 										<div class="col-xs-12">
-											<button type="button" class="btn btn-success btn-raised " data-toggle="modal" data-target="#exampleModal">
+											<button type="button" class="btn btn-danger btn-raised " data-toggle="modal" data-target="#exampleModal">
 												<i class="zmdi zmdi-floppy"></i> 
 												Agregar
 											</button>
@@ -219,7 +213,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 								</div>
 							</fieldset>
 							<p class="text-center" style="margin-top: 20px;">
-								<button type="submit" class="btn btn-success btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> Guardar</button>
+								<button type="submit" class="btn btn-danger btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> Guardar</button>
 							</p>
 						</form>
 					</div>
@@ -233,7 +227,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 			<!-- Panel nueva entidad -->
 			<div class="modal-dialog">
 				<div class="modal-content">
-					<div class="panel panel-success">
+					<div class="panel panel-danger">
 						<div class="panel-heading">
 							<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ENTIDAD</h3>
 						</div>
@@ -297,7 +291,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 									</div>
 								</fieldset>
 								<p class="text-center" style="margin-top: 20px;">
-									<button type="submit" class="btn btn-success btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> AGREGAR NUEVA ENTIDAD</button>
+									<button type="submit" class="btn btn-danger btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> AGREGAR NUEVA ENTIDAD</button>
 								</p>
 							</form>
 						</div>
