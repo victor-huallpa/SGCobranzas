@@ -73,7 +73,7 @@ class IndexC {
 
     //traer ulitmos reportes
     private function ultimosR(){
-        
+
     }
     //mostrar ulitmos reportes en index
     private function mostrarUltimosR(){

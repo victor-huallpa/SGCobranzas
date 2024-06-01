@@ -14,7 +14,6 @@ class IndexModel{
         $this->consulta = $this->objConnection->prepare($sql);
         $this->consulta->execute();
         $filas = $this->consulta->fetchAll(PDO::FETCH_ASSOC);
-        
         return $filas;
         }catch(PDOException $e){
             echo 'traer pdf y fecha de internemiento de orden de compra fue un erro: <br>'.$e;
@@ -31,6 +30,11 @@ class IndexModel{
         }catch(PDOException $e){
             echo 'algo salio mal a la hora de traer a la entidad: <br>'.$e->getMessage();;
         }
+        
+    }
+
+    //mostrar ultimo reporte
+    public function ultimoReporte(){
         
     }
 }

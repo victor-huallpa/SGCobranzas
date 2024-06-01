@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 				<p class="lead">Ingrese aqui la nueva orden de compra</p>
 			</div>
 			
-			<!-- Panel nueva OC -->registroOCController
+			<!-- Panel nueva OC -->
 			<div class="container-fluid">
 				<div class="panel panel-danger">
 					<div class="panel-heading">
@@ -73,19 +73,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">Numero de Orden de Compra</label>
-												<input class="form-control" type="number" name="numeroOC" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['numeroOC']) ? $_SESSION['datosOC']['numeroOC'] : ''; ?>">
+												<input class="form-control" type="number" name="numeroOC" required min="1" max="99999999" value="<?php echo isset($_SESSION['datosOC']['numeroOC']) ? $_SESSION['datosOC']['numeroOC'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
 												<label class="control-label">Monto Adeudado</label>
-												<input class="form-control" type="text" name="montoA" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['montoA']) ? $_SESSION['datosOC']['montoA'] : ''; ?>">
-											</div>
-										</div>
-										<div class="col-xs-12 col-sm-6">
-											<div class="form-group label-floating">
-												<label class="control-label">Unidad Ejecutora</label>
-												<input class="form-control" type="number" name="unidadEje" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['unidadEje']) ? $_SESSION['datosOC']['unidadEje'] : ''; ?>">
+												<input class="form-control" pattern="[0-9,.]*" type="text" name="montoA" required min="1" max="999999999" value="<?php echo isset($_SESSION['datosOC']['montoA']) ? $_SESSION['datosOC']['montoA'] : ''; ?>">
 											</div>
 										</div>
 										<div class="col-xs-12 col-sm-6">
@@ -108,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
-												<label class="control-label">Sleccione Fase</label>
+												<label class="control-label">Seleccione Fase</label>
 												<select name="fase" class="form-control">
 													<option value=""></option>
 													<option value="COMPROMISO" <?php echo (isset($_SESSION['datosOC']['fase']) && $_SESSION['datosOC']['fase'] == 'COMPROMISO') ? 'selected' : ''; ?>>COMPROMISO</option>
@@ -120,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
-												<label class="control-label">Sleccione Estados</label>
+												<label class="control-label">Seleccione Estados</label>
 												<select name="estado" class="form-control">
 													<option value=""></option>
 													<option value="P" <?php echo (isset($_SESSION['datosOC']['estado']) && $_SESSION['datosOC']['estado'] == 'P') ? 'selected' : ''; ?>>P - PENDIENTE</option>
@@ -133,12 +127,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 										</div>
 										<div class="col-xs-12 col-sm-6">
 											<div class="form-group label-floating">
-												<label>Fecha de Internado</label>
-												<input  class="form-control" type="date" name="fechaI" required="" value="<?php echo isset($_SESSION['datosOC']['fechaI']) ? $_SESSION['datosOC']['fechaI'] : ''; ?>">
-											</div>
-										</div>
-										<div class="col-xs-12 col-sm-6">
-											<div class="form-group ">
 												<label class="control-label">Seleccione Proveedor</label>
 												<select name="proveedor" class="form-control">
 													<option value=""></option>
@@ -146,6 +134,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 													<option value="<?php echo htmlspecialchars($empresa); ?>" <?php echo (isset($_SESSION['datosOC']['proveedor']) && $_SESSION['datosOC']['proveedor'] == $empresa) ? 'selected' : ''; ?>><?php echo htmlspecialchars($empresa); ?></option>
 												<?php endforeach; ?>
 												</select>
+											</div>
+										</div>
+										
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label>Fecha de Internado</label>
+												<input  class="form-control" type="date" name="fechaI" required="" value="<?php echo isset($_SESSION['datosOC']['fechaI']) ? $_SESSION['datosOC']['fechaI'] : ''; ?>">
 											</div>
 										</div>
 									</div>
@@ -238,7 +233,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 									<legend><i class="zmdi zmdi-labels"></i> &nbsp; Complete los Datos</legend>
 									<div class="container-fluid">
 										<div class="row">
-											<div class="col-xs-12">
+											<div class="col-xs-8">
 												<div class="form-group label-floating">
 													<label class="control-label">Nombre Entidad</label>
 													<div class="form-group label-floating">
@@ -246,6 +241,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['accion'])) {
 													</div>
 												</div>
 											</div>
+											<div class="col-xs-12 col-sm-4">
+												<div class="form-group label-floating">
+													<label class="control-label">Unidad Ejecutora</label>
+													<input class="form-control" type="number" name="unidadEje" required min="1" max="999999" value="<?php echo isset($_SESSION['datosOC']['unidadEje']) ? $_SESSION['datosOC']['unidadEje'] : ''; ?>">
+												</div>
+											</div>
+
 											<div class="col-xs-12 col-sm-6">
 												<div class="form-group label-floating">
 													<label class="control-label">RUC</label>

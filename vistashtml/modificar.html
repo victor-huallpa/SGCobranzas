@@ -1,21 +1,3 @@
-	<!-- Content page-->
-	<section class="full-box dashboard-contentPage">
-	<!-- NavBar -->
-	<nav class="full-box dashboard-Navbar">
-		<ul class="full-box list-unstyled text-right">
-		<li class="pull-left">
-			<a href="#!" class="btn-menu-dashboard"
-			><i class="zmdi zmdi-more-vert"></i
-			></a>
-		</li>
-		<li>
-			<a href="search.html" class="btn-search">
-			<i class="zmdi zmdi-search"></i>
-			</a>
-		</li>
-		</ul>
-	</nav>
-
 	<!--Gestionar OC-->
 	<div class="container-fluid">
 		<div class="page-header">
@@ -119,7 +101,7 @@
 			</div>
 			<div class="panel-body">
 				<div class="table-responsive">
-					<table class="table table-hover text-center">
+					<table class="table table-hover text-center" id="lista">
 						<thead>
 							<tr>
 								<th class="text-center">#</th>
@@ -127,7 +109,7 @@
 								<th class="text-center">ENTIDAD CONTRATANTE</th>
 								<th class="text-center">SIAF</th>
 								<th class="text-center">UND EJECUTORA</th>
-								<th class="text-center">FASE</th>
+								<th class="text-center" title="C: Compromiso D:Devengado P:Pagado">FASE</th>
 								<th class="text-center">ESTADO</th>
 								<th class="text-center">FECHA DE ESTADO</th>
 								<th class="text-center">MONTO</th>
@@ -147,7 +129,7 @@
 										<option value="compromiso">C</option>
 										<option value="devengado">D</option>
 										<option value="girado">G</option>
-										<option value="pagado">P</option>
+										<option value="girado">P</option>
 									</select>
 								</td>
 								<td>
@@ -196,8 +178,606 @@
 										<option value="T">T</option>
 										<option value="A">A</option>
 										<option value="R">R</option>
-                                        <option value="F">F</option>
-                                        <option value="V">V</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de San Roman</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>737497</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>1</td>
+								<td>000345</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+										<option value="girado">P</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
+									</select>
+								</td>
+								<td>27/05/2024</td>
+								<td>S/ 600.00 </td>
+								<td>
+									<a href="#!" class="btn btn-secondary btn-raised btn-xs">
+										Actualizar
+										<i class="zmdi zmdi-refresh"></i>
+									</a>
+								</td>
+								<td>
+									<a href="#!" class="btn btn-warning btn-raised btn-xs">
+										Ver
+										<i class="zmdi zmdi-file"></i>
+									</a>
+								</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>000356</td>
+								<td>Municipalidad Provincial de Puno</td>
+								<td>132345</td>
+								<td>132345</td>
+								<td>
+									<select name="fase" >
+										<option value="compromiso">C</option>
+										<option value="devengado">D</option>
+										<option value="girado">G</option>
+									</select>
+								</td>
+								<td>
+									<select name="estado">
+										<option value="P">P</option>
+										<option value="N">N</option>
+										<option value="T">T</option>
+										<option value="A">A</option>
+										<option value="R">R</option>
 									</select>
 								</td>
 								<td>27/05/2024</td>
@@ -218,21 +798,9 @@
 						</tbody>
 					</table>
 				</div>
-				<nav class="text-center">
-                    <ul class="pagination pagination-sm">
-                        <li class="disabled"><a href="javascript:void(0)">«</a></li>
-                        <li class="active"><a href="javascript:void(0)">1</a></li>
-                        <li><a href="javascript:void(0)">2</a></li>
-                        <li><a href="javascript:void(0)">3</a></li>
-                        <li><a href="javascript:void(0)">4</a></li>
-                        <li><a href="javascript:void(0)">5</a></li>
-                        <li><a href="javascript:void(0)">»</a></li>
-                    </ul>
-				</nav>
-                <!--LEYENDA DE LA TABLA FASES Y ESTADOS-->
+				<!--LEYENDA DE LA TABLA FASES Y ESTADOS-->
 				<div>
 					<b>LEYENDA</b>
-					<br>
 					<table border="0">
 						<tr>
 							<td><strong>P:</strong> </td>

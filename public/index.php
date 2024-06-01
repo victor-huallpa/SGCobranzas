@@ -31,6 +31,7 @@ if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] !== 'mostrarOC'){
 		<div class="full-box text-center" style="padding: 30px 10px;">
 			<?php
 				echo $_SESSION['ordenCV'];
+				unset($_SESSION['ordenCV']);
 			?>
 		</div>
 		<div class="container-fluid">
