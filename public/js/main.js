@@ -14,7 +14,7 @@ $(document).ready(function(){
 	$('.btn-exit-system').on('click', function(e){
 		e.preventDefault();
 		swal({
-		  	title: 'Are you sure?',
+		  	title: 'Estas Seguro?',
 		  	text: "The current session will be closed",
 		  	type: 'warning',
 		  	showCancelButton: true,
@@ -38,6 +38,89 @@ $(document).ready(function(){
 			sidebar.addClass('hide-sidebar').removeClass('show-sidebar');
 		}
 	});
+	$('#lista').DataTable({
+        "paging": true, // Habilitar paginación
+        "lengthChange": true, // Ocultar selector de cantidad de filas por página
+        "searching": true, // Habilitar búsqueda
+        "ordering": true, // Habilitar ordenamiento
+        "info": true, // Mostrar información de la tabla
+        "autoWidth": true, // Ajustar automáticamente el ancho de las columnas
+		"pagingType": "full_numbers",
+		"lengthMenu": [5, 10, 25, 50],
+		"language": {
+			"search": "Buscar:",
+			"lengthMenu": "Mostrar _MENU_ OC por página",
+			"info": "Mostrando página _PAGE_ de _PAGES_",
+			"infoEmpty": "No hay registros disponibles",
+			"infoFiltered": "(filtrado de _MAX_ registros totales)",
+			"paginate": {
+				"first": "Primero",
+				"last": "Último",
+				"next": "Siguiente",
+				"previous": "Anterior"
+			}
+		}
+    });
+	$('#rpcompromiso').DataTable({
+        "paging": true, // Habilitar paginación
+        "lengthChange": true, // Ocultar selector de cantidad de filas por página
+        "searching": false, // Habilitar búsqueda
+        "ordering": true, // Habilitar ordenamiento
+        "info": false, // Mostrar información de la tabla
+        "autoWidth": true, // Ajustar automáticamente el ancho de las columnas
+		"lengthMenu": [3, 5, 10],
+		"language": {
+			"search": "Buscar:",
+			"lengthMenu": "Mostrar _MENU_ OC por página",
+			"info": "Mostrando página _PAGE_ de _PAGES_",
+			"infoEmpty": "No hay registros disponibles",
+			"infoFiltered": "(filtrado de _MAX_ registros totales)",
+			"paginate": {
+				"next": "Siguiente",
+				"previous": "Anterior"
+			}
+		}
+    });
+	$('#rpdevengado').DataTable({
+        "paging": true, // Habilitar paginación
+        "lengthChange": true, // Ocultar selector de cantidad de filas por página
+        "searching": false, // Habilitar búsqueda
+        "ordering": true, // Habilitar ordenamiento
+        "info": false, // Mostrar información de la tabla
+        "autoWidth": true, // Ajustar automáticamente el ancho de las columnas
+		"lengthMenu": [5], 
+		"language": {
+			"search": "Buscar:",
+			"lengthMenu": "Mostrar _MENU_ OC por página",
+			"info": "Mostrando página _PAGE_ de _PAGES_",
+			"infoEmpty": "No hay registros disponibles",
+			"infoFiltered": "(filtrado de _MAX_ registros totales)",
+			"paginate": {
+				"next": "Siguiente",
+				"previous": "Anterior"
+			}
+		}
+    });
+	$('#rpgirado').DataTable({
+        "paging": true, // Habilitar paginación
+        "lengthChange": true, // Ocultar selector de cantidad de filas por página
+        "searching": false, // Habilitar búsqueda
+        "ordering": true, // Habilitar ordenamiento
+        "info": false, // Mostrar información de la tabla
+        "autoWidth": true, // Ajustar automáticamente el ancho de las columnas
+		"lengthMenu": [3, 5, 10],
+		"language": {
+			"search": "Buscar:",
+			"lengthMenu": "Mostrar _MENU_ OC por página",
+			"info": "Mostrando página _PAGE_ de _PAGES_",
+			"infoEmpty": "No hay registros disponibles",
+			"infoFiltered": "(filtrado de _MAX_ registros totales)",
+			"paginate": {
+				"next": "Siguiente",
+				"previous": "Anterior"
+			}
+		}
+    });
 });
 (function($){
     $(window).on("load",function(){

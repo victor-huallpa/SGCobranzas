@@ -15,10 +15,16 @@ if (!empty($_SESSION ['mensajeSecion'])){
 	<title>LogIn</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-	<link rel="stylesheet" href="../../../public/css/main.css">
+	<link rel="stylesheet" href="/SGCobranzas/public/css/main.css">
 </head>
 <body>
 	<div class="full-box login-container cover">
+		<div class="login-container">
+			<label for="" class="textoindex">
+				<img src="/SGCobranzas/public/assets/img/perusisw.png" alt="Logo" class=""> <br> <!-- Agrega esta línea para el logo -->
+				<strong>SISTEMA DE GESTION DE COBRANZAS</strong>
+			</label>
+		</div>	
 		<form action="../../controller/loginController.php" method="POST" class="logInForm">
 			<p class="text-center text-muted"><i class="zmdi zmdi-account-circle zmdi-hc-5x"></i></p>
 			<p class="text-center text-muted text-uppercase">Inicia sesión con tu cuenta</p>
@@ -55,13 +61,13 @@ if (!empty($_SESSION ['mensajeSecion'])){
     ?>
 	</div>
 	<!--====== Scripts -->
-	<script src="../../../public/js/jquery-3.1.1.min.js"></script>
-	<script src="../../../public/js/bootstrap.min.js"></script>
-	<script src="../../../public/js/material.min.js"></script>
-	<script src="../../../public/js/ripples.min.js"></script>
-	<script src="../../../public/js/sweetalert2.min.js"></script>
-	<script src="../../../public/js/jquery.mCustomScrollbar.concat.min.js"></script>
-	<script src="../../../public/js/main.js"></script>
+	<script src="/SGCobranzas/public/js/jquery-3.1.1.min.js"></script>
+	<script src="/SGCobranzas/public/js/bootstrap.min.js"></script>
+	<script src="/SGCobranzas/public/js/material.min.js"></script>
+	<script src="/SGCobranzas/public/js/ripples.min.js"></script>
+	<script src="/SGCobranzas/public/js/sweetalert2.min.js"></script>
+	<script src="/SGCobranzas/public/js/jquery.mCustomScrollbar.concat.min.js"></script>
+	<script src="/SGCobranzas/public/js/main.js"></script>
 	<script>
 		$.material.init();
 	</script>
