@@ -16,12 +16,11 @@ CREATE TABLE `Usuarios` (--seleccion hecho
 CREATE TABLE `OrdenesCompra` (--registrar hecho
   `idOC` int PRIMARY KEY AUTO_INCREMENT ,
   `NumeroOC` int NOT NULL,
-  `RUC` BIGINT NOT NULL COMMENT 'llave foranea de RUC TB Entidades',
+  `idEntidad` int NOT NULL COMMENT 'llave foranea de idEntidad TB Entidades',
   `Estado` varchar(100) NOT NULL,
   `Fase` varchar(100) NOT NULL,
   `RegistroSIAF` varchar(100) NOT NULL,
   `MontoAdeudo` DOUBLE(15,2) NOT NULL,
-  `UnidadEjecutora` int NOT NULL,
   `GuiaRemision` VARCHAR(100) NOT NULL,
   `Factura` VARCHAR(100) NOT NULL,
   `PDF`  LONGBLOB NOT NULL,
@@ -31,9 +30,11 @@ CREATE TABLE `OrdenesCompra` (--registrar hecho
   `Descripcion` VARCHAR COMMENT 'campo opcional para llenar'
 );
 CREATE TABLE `Entidades` (--registrar hecho
+  `idEntidad` int PRIMARY KEY AUTO_INCREMENT,
   `Entidad` VARCHAR(100) NOT NULL,
+  `UnidadEjecutora` int NOT NULL UNIQUE,
   `Direccion` VARCHAR (200) NOT NULL,
-  `RUC` BIGINT PRIMARY KEY NOT NULL,
+  `RUC` BIGINT NOT NULL UNIQUE,
   `IdJefeAlmacen` int COMMENT 'llave foranea de IdJefeAlmacen TB JefesAlmacen'
 );
 CREATE TABLE `JefesAlmacen` ( --registrar hecho
@@ -58,7 +59,7 @@ ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`IdProveedor`) REFERENCES `Proveedo
 
 ALTER TABLE `Usuarios` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
 
-ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`RUC`) REFERENCES `Entidades` (`RUC`);
+ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`idEntidad`) REFERENCES `Entidades` (`idEntidad`);
 
 ALTER TABLE `Entidades` ADD FOREIGN KEY (`IdJefeAlmacen`) REFERENCES `JefesAlmacen` (`IdJefesAlmacen`);
 
