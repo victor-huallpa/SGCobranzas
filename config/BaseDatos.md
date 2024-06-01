@@ -1,6 +1,6 @@
 # Esquema de la Base de Datos
 
-## Tabla `Personas`
+## Tabla `Personal`
 Contiene la información personal de las personas registradas.
 
 | Columna   | Tipo         | Restricciones                              |
@@ -85,7 +85,7 @@ Contiene la información de los proveedores.
 
 ## Relaciones y Constraints
 - `Usuarios.IdPersona` es una llave foránea que referencia `Personas.IdPersona`.
-- `OrdenesCompra.RUC` es una llave foránea que referencia `Entidades.RUC`.
+- `OrdenesCompra.idEntidad` es una llave foránea que referencia `Entidades.idEntidad`.
 - `Entidades.IdJefeAlmacen` es una llave foránea que referencia `JefesAlmacen.IdJefesAlmacen`.
 - `ReportesCobranzas.IdPersona` es una llave foránea que referencia `Personas.IdPersona`.
 - `ReportesCobranzas.idOC` es una llave foránea que referencia `OrdenesCompra.idOC`.
