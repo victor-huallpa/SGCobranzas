@@ -29,12 +29,11 @@ Contiene la información de las órdenes de compra.
 |-------------------|----------------|-----------------------------------------------------------------|
 | idOC              | int            | PRIMARY KEY AUTO_INCREMENT                                      |
 | NumeroOC          | int            | NOT NULL                                                        |
-| RUC               | BIGINT         | NOT NULL, FOREIGN KEY (`RUC`) REFERENCES `Entidades` (`RUC`)     |
+| idEntidad               | int         | NOT NULL, FOREIGN KEY (`idEntidad`) REFERENCES `Entidades` (`idEntidad`)     |
 | Estado            | varchar(100)   | NOT NULL                                                        |
 | Fase              | varchar(100)   | NOT NULL                                                        |
 | RegistroSIAF      | varchar(100)   | NOT NULL                                                        |
 | MontoAdeudo       | DOUBLE(15,2)   | NOT NULL                                                        |
-| UnidadEjecutora   | int            | NOT NULL                                                        |
 | GuiaRemision      | VARCHAR(100)   | NOT NULL                                                        |
 | Factura           | VARCHAR(100)   | NOT NULL                                                        |
 | PDF               | LONGBLOB       | NOT NULL                                                        |
@@ -47,7 +46,9 @@ Contiene la información de las entidades.
 
 | Columna        | Tipo         | Restricciones                                      |
 |----------------|--------------|----------------------------------------------------|
+| idEntidad            | int       | PRIMARY KEY                                        |
 | Entidad        | VARCHAR(100) | NOT NULL                                           |
+| UnidadEjecutora   | int            | NOT NULL                                                        |
 | Direccion      | VARCHAR(200) | NOT NULL                                           |
 | RUC            | BIGINT       | PRIMARY KEY                                        |
 | IdJefeAlmacen  | int          | FOREIGN KEY (`IdJefeAlmacen`) REFERENCES `JefesAlmacen` (`IdJefesAlmacen`) |
