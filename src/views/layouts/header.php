@@ -4,6 +4,7 @@ $lick = '/SGCobranzas/src/view/user/modificarOC.php';
 ///SGCobranzas/public/index.php
 if(isset($_GET['navegacion']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
 	$_SESSION['navegar'] = $_GET['navegacion'];
+	unset($_GET['navegacion']);
 	// echo "<script>alert('".$_SESSION['navegar']."')</script>";
 }else{
 	unset($_SESSION['navegar']);
