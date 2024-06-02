@@ -1,6 +1,13 @@
 <?php
 session_start();
-// echo 'nose'.$_SESSION['usuarioL'];
+$lick = '/SGCobranzas/src/view/user/modificarOC.php';
+///SGCobranzas/public/index.php
+if(isset($_GET['navegacion']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
+	$_SESSION['navegar'] = $_GET['navegacion'];
+	// echo "<script>alert('".$_SESSION['navegar']."')</script>";
+}else{
+	unset($_SESSION['navegar']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -9,8 +16,9 @@ session_start();
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css">
-	<link rel="stylesheet" href="/SGCobranzas/public/css/main.css">
+	<link rel="stylesheet" href="/SGCobranzas/public/resources/css/main.css">
 </head>
+
 <body>
 	<!-- SideBar -->
 	<section class="full-box cover dashboard-sideBar">
@@ -23,7 +31,7 @@ session_start();
 			<!-- SideBar User info -->
 			<div class="full-box dashboard-sideBar-UserInfo">
 				<figure class="full-box">
-					<img src="/SGCobranzas/public/assets/avatars/AdminMaleAvatar.png" alt="UserIcon">
+					<img src="/SGCobranzas/public/resources/assets/avatars/AdminMaleAvatar.png" alt="UserIcon">
 					<figcaption class="text-center text-titles">
 					<?php echo htmlspecialchars( isset($_SESSION['usuarioL']) ?  $_SESSION['usuarioL'] : 'PeruSis');?>
 					</figcaption>
@@ -49,7 +57,7 @@ session_start();
 			<!-- SideBar Menu -->
 			<ul class="list-unstyled full-box dashboard-sideBar-Menu">
 				<li>
-					<a href="/SGCobranzas/public/index.php">
+					<a href="?navegacion=principal">
 						<i class="zmdi zmdi-balance zmdi-hc-fw "></i> Dashboard
 					</a>
 				</li>
@@ -59,26 +67,29 @@ session_start();
 					</a>
 					<ul class="list-unstyled full-box">
 						<li>
-							<a href="/SGCobranzas/src/view/user/registroOC.php"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Registrar OC</a>
+							<a href="?navegacion=registrar"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Registrar OC</a>
 						</li>
 						<li>
-							<a href="/SGCobranzas/src/view/user/modificarOC.php"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Modificar OC</a>
+							<a href="?navegacion=modificar"><i class="zmdi zmdi-book zmdi-hc-fw"></i> Modificar OC</a>
 						</li>
 						<li>
-							<a href="#"><i class="zmdi zmdi-labels zmdi-hc-fw"></i> Generar Reporte de OC</a>
+							<a href="?navegacion=generarR"><i class="zmdi zmdi-labels zmdi-hc-fw"></i> Generar Reporte de OC</a>
 						</li>
 					</ul>
 				</li>
 				<li>
 					<a href="#!" class="btn-sideBar-SubMenu">
-						<i class="zmdi zmdi-account-add zmdi-hc-fw"></i> Usuarios <i class="zmdi zmdi-caret-down pull-right"></i>
+						<i class="zmdi zmdi-account-add zmdi-hc-fw"></i> Administar <i class="zmdi zmdi-caret-down pull-right"></i>
 					</a>
 					<ul class="list-unstyled full-box">
 						<li>
-							<a href="#"><i class="zmdi zmdi-account zmdi-hc-fw"></i> Administradores</a>
+							<a href="?navegacion=proveedores"><i class="zmdi zmdi-account zmdi-hc-fw"></i>Proveedores</a>
 						</li>
 						<li>
-							<a href="#"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i> Clientes</a>
+							<a href="?navegacion=entidades"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i>Entidades</a>
+						</li>
+						<li>
+							<a href="?navegacion=usuarios"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i>Usuarios</a>
 						</li>
 					</ul>
 				</li>
