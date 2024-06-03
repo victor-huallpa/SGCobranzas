@@ -1,37 +1,52 @@
 <?php
+session_name('inicio_sesion');
 session_start();
-if(!empty($_SESSION['navegar']) && 
-    ($_SESSION['navegar'] === 'principal')
-    ){
-        include_once "../src/views/view/".$_SESSION['navegar'].".php";
-        unset($_SESSION['navegar']);
-        // echo "<script>alert('".$_SESSION['navegar']."')</script>";
-}elseif(!empty($_SESSION['navegar']) && (
-    $_SESSION['navegar'] === 'registrar' ||
-    $_SESSION['navegar'] === 'modificar' ||
-    $_SESSION['navegar'] === 'generarR')
-    ){
-        if(!empty($_SESSION['usuarioM']) && $_SESSION['usuarioM'] === true){
-            include_once "../src/views/view/".$_SESSION['navegar'].".php";
-        }else{
-            // include_once "../src/views/view/login.php";
-            // include_once "../src/views/view/login1.php";
-            header('location: ../src/views/view/login1.php');
+class Body{
+    //incluir el ocntedino de acurdo a la accion de navegar
+    public function navegar($navegar){
+        if($navegar === 'principal')
+        {
+            include_once "../src/views/view/".$navegar.".php";
+                
         }
-}elseif(!empty($_SESSION['navegar']) && 
-    ($_SESSION['navegar'] === 'proveedores' ||
-    $_SESSION['navegar'] === 'entidades' ||
-    $_SESSION['navegar'] === 'usuarios')
-    ){
-        if(!empty($_SESSION['usuarioA']) && $_SESSION['usuarioA'] === true){
-            include_once "../src/views/view/".$_SESSION['navegar'].".php";
-        }else{
-            include_once "../src/views/view/login.php";
-            // include_once "../src/views/view/login1.php";
-            // header('location: ../src/views/view/login1.php');
+        elseif($navegar === 'registrar' ||
+                $navegar === 'modificar' ||
+                $navegar === 'generarR')//considerar que quien sea lo puede ver pero a la hora de generar tienen que pedir usuario
+        {
+            if(!empty($navegar) && (($_SESSION['usuarioP'] === "ADMIN" || $_SESSION['usuarioP'] === "MASTER")))
+            {
+                include_once "../src/views/view/".$navegar.".php";
+            }
+            else{
+                header('location: ../src/views/view/login1.php');
+                exit();
+            }
         }
-}else{
-    include_once "../src/views/view/principal.php";
+        elseif($navegar === 'proveedores' ||
+                $navegar === 'entidades' ||
+                $navegar === 'ordenesC' ||
+                $navegar === 'usuarios')
+        {
+            if(!empty($_SESSION['usuarioP']) && $_SESSION['usuarioP'] === "ADMIN")
+            {
+                include_once "../src/views/view/".$navegar.".php";
+            }
+            else{
+                // include_once "../src/views/view/login1.php";
+                header('location: ../src/views/view/login1.php');
+                exit();
+            }
+        }
+    }
+}
+$objBody = new Body();
+if(!empty($_SESSION['navegar']) || isset($_SESSION['navegar'])){
+    $navegar = $_SESSION['navegar'];
     unset($_SESSION['navegar']);
-    // echo "<script>alert('algo salio mal')</script>";
+    $objBody->navegar($navegar);
+    unset($navegar);
+}else{
+include_once "../src/views/view/principal.php";
+unset($_SESSION['navegar']); /// es caso de que quieran realizar una 
+// echo "<script>alert('algo salio mal')</script>";
 }

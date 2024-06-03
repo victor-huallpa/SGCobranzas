@@ -10,6 +10,7 @@ CREATE TABLE `Usuarios` (--seleccion hecho
   `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersonas TB Personas',
   `Usuario` varchar(100) NOT NULL,
   `Contrasenia` varchar(100) NOT NULL,
+  `Privilegio` varchar(20) NOT NULL,
   `FechaCreacion` date NOT NULL
 );
 -- datos ordenes de compra

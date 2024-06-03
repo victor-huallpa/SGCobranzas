@@ -1,11 +1,21 @@
 <?php
+session_name('inicio_sesion');
 session_start();
-$lick = '/SGCobranzas/src/view/user/modificarOC.php';
 ///SGCobranzas/public/index.php
-if(isset($_GET['navegacion']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
-	$_SESSION['navegar'] = $_GET['navegacion'];
-	unset($_GET['navegacion']);
-	// echo "<script>alert('".$_SESSION['navegar']."')</script>";
+if($_SERVER['REQUEST_METHOD'] === 'GET'){
+	if(isset($_GET['navegacion'])){
+		$_SESSION['navegar'] = $_GET['navegacion'];
+		unset($_GET['navegacion']);
+		// echo "<script>alert('".$_SESSION['navegar']."')</script>";	
+	}
+	elseif(isset($_GET['accion'])){
+		if($_GET['accion'] === 'salir'){//crear un pop up para confirmar cerar sesion y validar;
+			header('location: ../src/controller/Csession.php');
+			unset($_GET['accion']);
+		}else{
+			unset($_GET['accion']);
+		}
+	}
 }else{
 	unset($_SESSION['navegar']);
 }
@@ -34,26 +44,26 @@ if(isset($_GET['navegacion']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
 				<figure class="full-box">
 					<img src="/SGCobranzas/public/resources/assets/avatars/AdminMaleAvatar.png" alt="UserIcon">
 					<figcaption class="text-center text-titles">
-					<?php echo htmlspecialchars( isset($_SESSION['usuarioL']) ?  $_SESSION['usuarioL'] : 'PeruSis');?>
+					<?php echo isset($_SESSION['usuario'])?htmlspecialchars($_SESSION['usuario']):'PERUSIS';?>
 					</figcaption>
 				</figure>
-				<!-- <ul class="full-box list-unstyled text-center">
-					<li>
+				<ul class="full-box list-unstyled text-center">
+					<!-- <li>
 						<a href="my-data.html" title="Mis datos">
 							<i class="zmdi zmdi-account-circle"></i>
 						</a>
-					</li>
+					</li> -->
 					<li>
-						<a href="my-account.html" title="Mi cuenta">
+						<a href="?accion=salir" title="salir">
 							<i class="zmdi zmdi-settings"></i>
 						</a>
 					</li>
-					<li>
+					<!-- <li>
 						<a href="#" title="Salir del sistema" class="btn-exit-system">
 							<i class="zmdi zmdi-power"></i>
 						</a>
-					</li>
-				</ul> -->
+					</li> -->
+				</ul>
 			</div>
 			<!-- SideBar Menu -->
 			<ul class="list-unstyled full-box dashboard-sideBar-Menu">
@@ -91,6 +101,9 @@ if(isset($_GET['navegacion']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
 						</li>
 						<li>
 							<a href="?navegacion=usuarios"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i>Usuarios</a>
+						</li>
+						<li>
+							<a href="?navegacion=ordenesC"><i class="zmdi zmdi-male-female zmdi-hc-fw"></i>Ordenes de Compra</a>
 						</li>
 					</ul>
 				</li>

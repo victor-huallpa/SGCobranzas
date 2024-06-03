@@ -1,4 +1,10 @@
 <?php
+session_name('inicio_sesion');
+session_start();
+if(isset($_SESSION['mensaje'])){
+	echo $_SESSION['mensaje'];
+	unset($_SESSION['mensaje']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -22,35 +28,39 @@
 			<p class="text-center text-muted text-uppercase">Inicia sesión con tu cuenta</p>
 			<div class="form-group label-floating">
 				<label class="control-label" for="UserName">Usuario   
-				<?php if (isset($_SESSION['errores']['usuarioU'])):
-			  		echo $_SESSION['errores']['usuarioU']; 
-				endif; ?>
+				<?php
+			  		if (isset($_SESSION['mensajeU'])) {
+						echo htmlspecialchars($_SESSION['mensajeU']);
+						unset($_SESSION['mensajeU']);
+					}
+				?>
 				</label>
 			  	<input name="usuario" class="form-control" id="UserName" type="text"
-					value=
-					"<?php if (isset($_SESSION['contentU']['user'])):
-						echo $_SESSION['contentU']['contentU']; 
+					value="<?php if(isset($_SESSION['usuario']['user'])):
+						echo htmlspecialchars($_SESSION['usuario']['user']);
 					endif; ?>">
 			  	<p class="help-block">Escribe tú nombre de usuario</p>
 			  	
 			</div>
 			<div class="form-group label-floating">
 				<label class="control-label" for="UserPass">Contraseña
-					<?php if (isset($_SESSION['errores']['passU'])):
-						echo $_SESSION['errores']['passU'];
-					endif; ?>
+				<?php
+					if (isset($_SESSION['mensajeC'])) {
+						echo htmlspecialchars($_SESSION['mensajeC']);
+						unset($_SESSION['mensajeC']);
+					} 
+				?>
 				</label>
-			  	<input name="passU" class="form-control" id="UserPass" type="text">
+			  	<input name="passU" class="form-control" id="UserPass" type="text" 
+				value="<?php if (isset($_SESSION['usuario']['pass'])):
+						echo htmlspecialchars($_SESSION['usuario']['pass']);
+				endif; ?>">
 			  	<p class="help-block">Escribe tú contraseña</p>
 			</div>
 			<div class="form-group text-center">
 				<input type="submit" name="btnIniciar" value="Iniciar sesión" class="btn btn-info" style="color: #FFF;">
 			</div>
 		</form>
-	<?php
-    // Limpiar errores después de mostrarlos
-    unset($_SESSION['errores']);
-    ?>
 	</div>
 	<!--====== Scripts -->
 	<script src="/SGCobranzas/public/resources/js/jquery-3.1.1.min.js"></script>
@@ -64,4 +74,8 @@
 		$.material.init();
 	</script>
 </body>
+<?php 
+unset($_SESSION['usuario']['pass']);
+unset($_SESSION['usuario']['user']);
+?>
 </html>

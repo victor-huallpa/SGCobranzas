@@ -1,4 +1,9 @@
 <?php
+session_start();
+if(!empty($_SESSION['mensaje'])){
+	$mensaje = $_SESSION['mensaje'];
+	// unset($_SESSION['mensaje']);
+}exit();
 ?>
 
 <body>
@@ -15,9 +20,9 @@
 			<p class="text-center text-muted text-uppercase">Inicia sesión con tu cuenta</p>
 			<div class="form-group label-floating">
 				<label class="control-label" for="UserName">Usuario   
-				<?php if (isset($_SESSION['errores']['usuarioU'])):
-			  		echo $_SESSION['errores']['usuarioU']; 
-				endif; ?>
+				<?php
+			  		echo $_SESSION['mensajeU']?htmlspecialchars($_SESSION['mensajeU']):''; 
+				?>
 				</label>
 			  	<input name="usuario" class="form-control" id="UserName" type="text"
 					value=
@@ -29,9 +34,9 @@
 			</div>
 			<div class="form-group label-floating">
 				<label class="control-label" for="UserPass">Contraseña
-					<?php if (isset($_SESSION['errores']['passU'])):
-						echo $_SESSION['errores']['passU'];
-					endif; ?>
+				<?php
+			  		echo $_SESSION['mensajeC']?htmlspecialchars($_SESSION['mensajeC']):''; 
+				?>
 				</label>
 			  	<input name="passU" class="form-control" id="UserPass" type="text">
 			  	<p class="help-block">Escribe tú contraseña</p>
