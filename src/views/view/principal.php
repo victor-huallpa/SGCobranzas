@@ -1,12 +1,16 @@
 <?php
-session_name('mostrar_datos');
+session_name('inicio_sesion');
 session_start();
-//tratar de hacerlo con algun metodo hhtp
-if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] !== 'mostrarOC')
+//tratar de hacerlo con algun metodo/protocolo hhtp
+if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] != 'mostrarOC')
 {
 	header('location: ../src/controller/Cprincipal.php');
+}else{
+	unset($_SESSION['mostrarOC']);
 }
-// include_once "../SGCobranzas/src/controller/Cprincipal.php";
+
+// exit();
+// include_once "../../controller/Cprincipal.php";
 // $objPrincipal = new PrincipalC();
 ?>
 <!-- Content page-->

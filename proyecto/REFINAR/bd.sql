@@ -44,11 +44,17 @@ CREATE TABLE `JefesAlmacen` ( --registrar hecho
   `Apellidos` varchar(100) NOT NULL,
   `Celular` varchar(12) NOT NULL
 );
-CREATE TABLE `ReportesCobranzas` (
-  `IdReporte` int AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE `OCregistrada` (
+  `IdRegistro` int AUTO_INCREMENT PRIMARY KEY,
   `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersona TB Personas',
   `idOC` int NOT NULL COMMENT 'llave foranea de idOC TB OrdenesCompra',
-  `FechaReporte` DATETIME NOT NULL COMMENT 'Fecha y hora del reporte'
+  `FechaRegistro` DATE NOT NULL COMMENT 'Fecha y hora del reporte'
+);
+CREATE TABLE `ReportOC` (
+  `IdReporte` int AUTO_INCREMENT PRIMARY KEY,
+  `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersona TB Personas',
+  `FechaReporte` DATE NOT NULL 
+  `HoraReporte` TIME NOT NULL 
 );
 CREATE TABLE `Proveedores` (--registro hecho
   `IdProveedor` int AUTO_INCREMENT NOT NULL PRIMARY KEY,
@@ -56,6 +62,7 @@ CREATE TABLE `Proveedores` (--registro hecho
   `RUC` BIGINT NOT NULL,
   `Direccion` VARCHAR (100)
 );
+
 ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`IdProveedor`) REFERENCES `Proveedores` (`IdProveedor`);
 
 ALTER TABLE `Usuarios` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
@@ -64,9 +71,11 @@ ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`idEntidad`) REFERENCES `Entidades`
 
 ALTER TABLE `Entidades` ADD FOREIGN KEY (`IdJefeAlmacen`) REFERENCES `JefesAlmacen` (`IdJefesAlmacen`);
 
-ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
+ALTER TABLE `OCregistrada` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
 
-ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesCompra` (`idOC`);
+ALTER TABLE `OCregistrada` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesCompra` (`idOC`);
+
+ALTER TABLE `ReportOC` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Usuarios` (`IdPersona`);
 
 --consultas JOIN
   --personas y usuarios

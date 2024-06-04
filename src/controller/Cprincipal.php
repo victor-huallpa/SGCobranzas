@@ -1,5 +1,5 @@
 <?php
-session_name('mostrar_datos');
+session_name('inicio_sesion');
 session_start();
 include_once "../model/Mprincipal.php";
 class PrincipalC{
@@ -10,7 +10,7 @@ class PrincipalC{
         $this->objprincipalM = new principalM();
     }
     //solicitar mostrar OC
-    private function solicitudC(){
+    private function solicitudOC(){
         $datos = $this->objprincipalM->seleccionOC();
         if(!empty($datos)){
             $fechaV = array_column($datos, 'FechaVencimiento');
@@ -24,7 +24,7 @@ class PrincipalC{
     }
     // preparar datos para mostrar ordenes de compras con 30 días de retrazadas
     public function prepararOC(){
-        $datos = $this->solicitudC();
+        $datos = $this->solicitudOC();
         if($datos){
             $_SESSION['mostrar_ov'] = '';
             foreach($datos[0] as $index => $fechaV){
@@ -39,7 +39,7 @@ class PrincipalC{
             }
         }
         else{
-            $_SESSION['mostrar_ov'] = 'TODOD ESTA AL DIA';
+            $_SESSION['mostrar_ov'] = 'NO HAY ORDENES DE COMPRA VENCIDAS';
         }
         $_SESSION['mostrarOC'] = 'mostrarOC';
         header('location: ../../public/index.php');
@@ -70,10 +70,17 @@ class PrincipalC{
                 ' . htmlspecialchars($entidad) . '
             </div>
             <embed src="' . $pdf . '" type="application/pdf" width="290" height="190">
-        </article>
-    ';
+        </article>';
     }
 
+    //prepara datos para mostrar ultimos reportes realizados del dia
+    public function prepararSR(){
+        
+    }
+    //solictur mostrar ultimos ultimos reportes realizados
+    public function soliR(){
+
+    }
 }
 $objPrincipal = new PrincipalC();
 $objPrincipal->prepararOC();
