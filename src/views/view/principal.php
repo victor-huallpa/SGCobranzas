@@ -1,10 +1,11 @@
 <?php
-session_name('inicio_sesion');
+session_name('mostrar_datos');
 session_start();
-// // if($_SESSION['REQUEST_METHOD'] === 'POST' && isset($_GET['']))
-// // {
-// //
-// // }
+//tratar de hacerlo con algun metodo hhtp
+if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] !== 'mostrarOC')
+{
+	header('location: ../src/controller/Cprincipal.php');
+}
 // include_once "../SGCobranzas/src/controller/Cprincipal.php";
 // $objPrincipal = new PrincipalC();
 ?>

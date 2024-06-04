@@ -1,5 +1,5 @@
 <?php
-session_name('inicio_sesion');
+session_name('mostrar_datos');
 session_start();
 include_once "../model/Mprincipal.php";
 class PrincipalC{
@@ -34,14 +34,16 @@ class PrincipalC{
                     $pdf_base_64 = 'data:application/pdf;base64,' . base64_encode($datos[2][$index]);
                     $entidad = $this->objprincipalM->seleccionarE($datos[1][$index]);
                     $this->mostrarOC($pdf_base_64, $entidad);
-                    echo "los dias retrazados son: $OCvencidas";
+                    // echo "los dias retrazados son: $OCvencidas";
                 }
             }
-            // exit();
         }
         else{
             $_SESSION['mostrar_ov'] = 'TODOD ESTA AL DIA';
         }
+        $_SESSION['mostrarOC'] = 'mostrarOC';
+        header('location: ../../public/index.php');
+        exit();
     }
     //validar dias de retrazo
     private function validarDias($Fvencimiento){
@@ -74,6 +76,4 @@ class PrincipalC{
 
 }
 $objPrincipal = new PrincipalC();
-echo $_SESSION['mostrar_ov'];
 $objPrincipal->prepararOC();
-session_write_close();
