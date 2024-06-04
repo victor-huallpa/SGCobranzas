@@ -50,3 +50,4 @@ include_once "../src/views/view/principal.php";
 unset($_SESSION['navegar']); /// es caso de que quieran realizar una 
 // echo "<script>alert('algo salio mal')</script>";
 }
+session_write_close();

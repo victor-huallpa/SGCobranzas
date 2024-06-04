@@ -1,4 +1,14 @@
-	<!-- Content page-->
+<?php
+session_name('inicio_sesion');
+session_start();
+// // if($_SESSION['REQUEST_METHOD'] === 'POST' && isset($_GET['']))
+// // {
+// //
+// // }
+// include_once "../SGCobranzas/src/controller/Cprincipal.php";
+// $objPrincipal = new PrincipalC();
+?>
+<!-- Content page-->
 	<section class="full-box dashboard-contentPage">
 		<!-- NavBar -->
 		<nav class="full-box dashboard-Navbar">
@@ -22,8 +32,12 @@
 		</div>
 		<div class="full-box text-center" style="padding: 30px 10px;">
 			<?php
-				echo $_SESSION['ordenCV'];
-				unset($_SESSION['ordenCV']);
+				echo $_SESSION['mostrar_ov'];
+				unset($_SESSION['mostrar_ov	']);
+				// $objPrincipal->prepararOC();
+
+				// echo 'hola';
+				// include_once "../../controller/Cprincipal.php";
 			?>
 		</div>
 		<div class="container-fluid">
@@ -81,3 +95,4 @@
 			</div>
 		</div>
 	</section>
+<?php session_write_close();?>

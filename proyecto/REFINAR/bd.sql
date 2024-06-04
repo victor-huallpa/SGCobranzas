@@ -177,3 +177,14 @@ ALTER TABLE `ReportesCobranzas` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesComp
   (3, 'carlosl', 'password123', '2024-05-03'),
   (4, 'anam', 'password123', '2024-05-04'),
   (5, 'luisr', 'password123', '2024-05-05');
+  INSERT INTO `Entidades` (`Entidad`, `UnidadEjecutora`, `Direccion`, `RUC`, `IdJefeAlmacen`) VALUES
+  ('MUNICIPALIDAD DISTRITAL DE QUIACA', 301690, 'Calle Principal Nº 1', 20448119711, 6),
+  ('MUNICIPALIDAD DISTRITAL DE SAN JUAN DEL ORO', 301691, 'Av. Secundaria Nº 2', 20542753316, 7),
+  ('MUNICIPALIDAD DISTRITAL DE YANAHUAYA', 301692, 'Jr. Terciario Nº 3', 20605963928, 8),
+  ('MUNICIPALIDAD DISTRITAL DE ALTO INAMBARI', 301693, 'Pasaje Cuarto Nº 4', 20712345678, 9);
+  INSERT INTO `JefesAlmacen` (`Nombres`, `Apellidos`, `Celular`) VALUES
+  ('Juan', 'Pérez', '1234567890'),
+  ('María', 'García', '0987654321'),
+  ('Carlos', 'López', '1122334455'),
+  ('Ana', 'Martínez', '6677889900'),
+  ('Luis', 'Rodríguez', '5566778899');

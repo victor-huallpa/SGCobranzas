@@ -115,3 +115,4 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
 			</ul>
 		</div>
 	</section>
+<?php session_write_close();?>
