@@ -31,4 +31,18 @@ class PrincipalM{
             echo 'algo salio mal en la consulta de ordenes de compra: '.$e->getMessage();
         }
     }
+
+    //consusta de reportes existentes
+    public function consulta_reportes($fecha_a, $fecha_h){
+        try{
+            $sql = "SELECT p.Nombre, r.montoAdeudo, r.PDF, r.FechaReporte, r.HoraReporte, r.IdReporte FROM ReportOC r  JOIN Personal p ON r.IdPersona = p.IdPersona  WHERE r.FechaReporte BETWEEN :fecha_ayer AND :fecha_hoy;";
+            $consulta = $this->connection->prepare($sql);
+            $consulta->bindParam(':fecha_ayer', $fecha_a);
+            $consulta->bindParam(':fecha_hoy', $fecha_h);
+            $consulta->execute();
+            return $consulta->fetchAll(PDO::FETCH_ASSOC);
+        }catch(PDOException $e){
+            echo 'algo salio mal en la consulta de reportes a mostrar: '.$e->getMessage();
+        }
+    }
 }

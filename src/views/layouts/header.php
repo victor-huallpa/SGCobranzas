@@ -12,12 +12,13 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
 		if($_GET['accion'] === 'salir'){//crear un pop up para confirmar cerar sesion y validar;
 			header('location: ../src/controller/Csession.php');
 			unset($_GET['accion']);
-		}else{
+		}
+		else{
 			unset($_GET['accion']);
 		}
 	}
 }else{
-	unset($_SESSION['navegar']);
+	// unset($_SESSION['navegar']);
 }
 ?>
 <!DOCTYPE html>
@@ -48,11 +49,11 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
 					</figcaption>
 				</figure>
 				<ul class="full-box list-unstyled text-center">
-					<!-- <li>
-						<a href="my-data.html" title="Mis datos">
+					<li>
+						<a href="?navegacion=datos_u" title="Mis datos">
 							<i class="zmdi zmdi-account-circle"></i>
 						</a>
-					</li> -->
+					</li>
 					<li>
 						<a href="?accion=salir" title="salir">
 							<i class="zmdi zmdi-settings"></i>

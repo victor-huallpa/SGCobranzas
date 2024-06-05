@@ -1,4 +1,4 @@
-CREATE TABLE `Personas` (--seleccionar hehco
+CREATE TABLE `Personal` (--seleccionar hehco
   `IdPersona` int AUTO_INCREMENT PRIMARY KEY,
   `Nombre` varchar(100) NOT NULL,
   `Apellido` varchar(100) NOT NULL,
@@ -53,7 +53,9 @@ CREATE TABLE `OCregistrada` (
 CREATE TABLE `ReportOC` (
   `IdReporte` int AUTO_INCREMENT PRIMARY KEY,
   `IdPersona` int NOT NULL COMMENT 'llave foranea de IdPersona TB Personas',
-  `FechaReporte` DATE NOT NULL 
+  `montoAdeudo` DOUBLE(15,2) NOT NULL ,
+  `PDF`  LONGBLOB NOT NULL,
+  `FechaReporte` DATE NOT NULL ,
   `HoraReporte` TIME NOT NULL 
 );
 CREATE TABLE `Proveedores` (--registro hecho
@@ -65,13 +67,13 @@ CREATE TABLE `Proveedores` (--registro hecho
 
 ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`IdProveedor`) REFERENCES `Proveedores` (`IdProveedor`);
 
-ALTER TABLE `Usuarios` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
+ALTER TABLE `Usuarios` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personal` (`IdPersona`);
 
 ALTER TABLE `OrdenesCompra` ADD FOREIGN KEY (`idEntidad`) REFERENCES `Entidades` (`idEntidad`);
 
 ALTER TABLE `Entidades` ADD FOREIGN KEY (`IdJefeAlmacen`) REFERENCES `JefesAlmacen` (`IdJefesAlmacen`);
 
-ALTER TABLE `OCregistrada` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`);
+ALTER TABLE `OCregistrada` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Personal` (`IdPersona`);
 
 ALTER TABLE `OCregistrada` ADD FOREIGN KEY (`idOC`) REFERENCES `OrdenesCompra` (`idOC`);
 
@@ -174,7 +176,7 @@ ALTER TABLE `ReportOC` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Usuarios` (`IdP
       Proveedores;
 
 --insertar datos
-  INSERT INTO Personas (Nombre, Apellido, DNI, Celular, Correo) VALUES
+  INSERT INTO Personal (Nombre, Apellido, DNI, Celular, Correo) VALUES
   ('Juan', 'Perez', 12345678, '9876543210', 'juan.perez@example.com'),
   ('Maria', 'Gonzalez', 23456789, '9876543211', 'maria.gonzalez@example.com'),
   ('Carlos', 'Lopez', 34567890, '9876543212', 'carlos.lopez@example.com'),
@@ -197,3 +199,7 @@ ALTER TABLE `ReportOC` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Usuarios` (`IdP
   ('Carlos', 'López', '1122334455'),
   ('Ana', 'Martínez', '6677889900'),
   ('Luis', 'Rodríguez', '5566778899');
+
+SELECT p.Nombre, r.montoAdeudo, r.PDF, r.FechaReporte, r.HoraReporte from ReportOC r join Personal p on r.IdPersona = p.IdPersona where r.FechaReporte = "2024-05-31" and REchaReporte = "2024-06-01";
+SELECT p.Nombre, r.montoAdeudo, r.PDF, r.FechaReporte, r.HoraReporte FROM ReportOC r JOIN Personal p ON r.IdPersona = p.IdPersona  WHERE r.FechaReporte BETWEEN '2024-05-31' AND '2024-06-01';
+SELECT e.idEntidad, p.IdProveedor FROM Entidades e JOIN Proveedores p WHERE e.Entidad = '$nombreEntidad' AND p.Empresa = '$nombreProveedor';

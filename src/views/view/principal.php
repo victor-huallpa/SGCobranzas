@@ -69,6 +69,8 @@ if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] != 'mostrarOC')
 							</thead>
 							<tbody>
 								<!-- filas que se muestran -->
+							<?php echo $_SESSION['ultimos_r']; ?>
+
 								<tr>
 									<td>1</td>
 									<td>Rainer</td>
@@ -77,7 +79,8 @@ if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] != 'mostrarOC')
 									<td>S/1289.00</td>
 									<td>
 										<a href="#!" class="btn btn-warning btn-raised btn-xs">
-											PDF&nbsp;
+											PDF&nbsp; 
+											<!-- falta agregar el ver pdf -->
 											<i class="zmdi zmdi-file"></i>
 										</a>
 									</td>

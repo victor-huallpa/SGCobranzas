@@ -34,16 +34,12 @@ class PrincipalC{
                     $pdf_base_64 = 'data:application/pdf;base64,' . base64_encode($datos[2][$index]);
                     $entidad = $this->objprincipalM->seleccionarE($datos[1][$index]);
                     $this->mostrarOC($pdf_base_64, $entidad);
-                    // echo "los dias retrazados son: $OCvencidas";
                 }
             }
         }
         else{
             $_SESSION['mostrar_ov'] = 'NO HAY ORDENES DE COMPRA VENCIDAS';
         }
-        $_SESSION['mostrarOC'] = 'mostrarOC';
-        header('location: ../../public/index.php');
-        exit();
     }
     //validar dias de retrazo
     private function validarDias($Fvencimiento){
@@ -74,13 +70,48 @@ class PrincipalC{
     }
 
     //prepara datos para mostrar ultimos reportes realizados del dia
-    public function prepararSR(){
-        
+    public function prepararR(){
+        $reportes = $this->solicitarR();
+        $_SESSION['ultimos_r'] = '';
+        if($reportes){
+            foreach ($reportes as $item) {
+                $this->mostrar_ultimos_r($item);
+                echo "<br>";
+            }
+        } else {
+            throw new Exception("No se encontraron reportes de cobranzas para mostrar.");
+        }
+    }
+    //mostrar los ultimos reportes generados por los usuarios
+    private function mostrar_ultimos_r($reporte_oc){
+        $_SESSION['ultimos_r'] .= '
+        <tr>
+            <td>'.$reporte_oc['IdReporte'].'</td>
+            <td>'.$reporte_oc['Nombre'].'</td>
+            <td>'.$reporte_oc['FechaReporte'].'</td>
+            <td>'.$reporte_oc['HoraReporte'].'</td>
+            <td>S/'.$reporte_oc['montoAdeudo'].'</td>
+            <td>
+                <a href="#!" class="btn btn-warning btn-raised btn-xs">
+                    PDF&nbsp;
+                    <i class="zmdi zmdi-file"></i>
+                </a>
+            </td>
+        </tr>
+        ';
     }
     //solictur mostrar ultimos ultimos reportes realizados
-    public function soliR(){
-
+    public function solicitarR(){
+        $fecha_h = date("Y-m-d");
+        $fecha_a = date("Y-m-d", strtotime("-1 day ", strtotime($fecha_h)));
+        $reporte = $this->objprincipalM->consulta_reportes($fecha_a, $fecha_h);
+        return isset($reporte) ? $reporte : false;
     }
 }
 $objPrincipal = new PrincipalC();
 $objPrincipal->prepararOC();
+$objPrincipal->prepararR();
+$_SESSION['mostrarOC'] = 'mostrarOC';
+header('location: ../../public/index.php');
+session_write_close();
+exit();

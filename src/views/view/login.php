@@ -1,4 +1,5 @@
 <?php
+session_name('inicio_sesion');
 session_start();
 if(!empty($_SESSION['mensaje'])){
 	$mensaje = $_SESSION['mensaje'];

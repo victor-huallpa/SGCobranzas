@@ -76,3 +76,4 @@ class LoginC{
 }
 $objLoginC = new LoginC();
 $objLoginC->validarF();
+session_write_close();

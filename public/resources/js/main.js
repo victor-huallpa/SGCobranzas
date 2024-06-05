@@ -14,16 +14,46 @@ $(document).ready(function(){
 	$('.btn-exit-system').on('click', function(e){
 		e.preventDefault();
 		swal({
-		  	title: 'Estas Seguro?',
-		  	text: "The current session will be closed",
-		  	type: 'warning',
-		  	showCancelButton: true,
-		  	confirmButtonColor: '#03A9F4',
-		  	cancelButtonColor: '#F44336',
-		  	confirmButtonText: '<i class="zmdi zmdi-run"></i> Yes, Exit!',
-		  	cancelButtonText: '<i class="zmdi zmdi-close-circle"></i> No, Cancel!'
+			title: 'Estas Seguro?',
+			text: "La sesión actual se cerrará.",
+			type: 'warning',
+			showCancelButton: true,
+			confirmButtonColor: '#03A9F4',
+			cancelButtonColor: '#F44336',
+			confirmButtonText: '<i class="zmdi zmdi-run"></i> Si, Salir!',
+			cancelButtonText: '<i class="zmdi zmdi-close-circle"></i> No, Cancelar!'
 		}).then(function () {
 			window.location.href="index.html";
+		});
+	});
+	$('.btn-deleteu-system').on('click', function(e){
+		e.preventDefault();
+		swal({
+			title: 'Estas Seguro?',
+			text: "Los datos se eliminaran.",
+			type: 'warning',
+			showCancelButton: true,
+			confirmButtonColor: '#03A9F4',
+			cancelButtonColor: '#F44336',
+			confirmButtonText: '<i class="zmdi zmdi-delete"></i> Si, Borrar!',
+			cancelButtonText: '<i class="zmdi zmdi-close-circle"></i> No, Cancelar!'
+		}).then(function () {
+			window.location.href="client-list.html";
+		});
+	});
+	$('.btn-delete-system').on('click', function(e){
+		e.preventDefault();
+		swal({
+			title: 'Estas Seguro?',
+			text: "Los datos se eliminaran.",
+			type: 'warning',
+			showCancelButton: true,
+			confirmButtonColor: '#03A9F4',
+			cancelButtonColor: '#F44336',
+			confirmButtonText: '<i class="zmdi zmdi-delete"></i> Si, Borrar!',
+			cancelButtonText: '<i class="zmdi zmdi-close-circle"></i> No, Cancelar!'
+		}).then(function () {
+			window.location.href="company-list.html";
 		});
 	});
 	$('.btn-menu-dashboard').on('click', function(e){
@@ -125,16 +155,16 @@ $(document).ready(function(){
 (function($){
     $(window).on("load",function(){
         $(".dashboard-sideBar-ct").mCustomScrollbar({
-        	theme:"light-thin",
-        	scrollbarPosition: "inside",
-        	autoHideScrollbar: true,
-        	scrollButtons: {enable: true}
+			theme:"light-thin",
+			scrollbarPosition: "inside",
+			autoHideScrollbar: true,
+			scrollButtons: {enable: true}
         });
         $(".dashboard-contentPage, .Notifications-body").mCustomScrollbar({
-        	theme:"dark-thin",
-        	scrollbarPosition: "inside",
-        	autoHideScrollbar: true,
-        	scrollButtons: {enable: true}
+			theme:"dark-thin",
+			scrollbarPosition: "inside",
+			autoHideScrollbar: true,
+			scrollButtons: {enable: true}
         });
     });
 })(jQuery);

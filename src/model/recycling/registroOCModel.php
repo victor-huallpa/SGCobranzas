@@ -79,8 +79,6 @@ class registroOCM{
         }catch (Exception $e) {
             echo 'Falla al insertar orden de compras: ' . $e->getMessage();
         }
-        // print_r($datosOC[0]);
-        // echo 'hola';
     }
 
     //mostra proveedore

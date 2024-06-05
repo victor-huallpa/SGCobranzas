@@ -4,8 +4,10 @@ session_start();
 class Body{
     //incluir el ocntedino de acurdo a la accion de navegar
     public function navegar($navegar){
-        if($navegar === 'principal')
+        if($navegar === 'principal' ||
+        $navegar === 'datos_u')
         {
+            include_once "../src/views/view/".$navegar.".php";
             include_once "../src/views/view/".$navegar.".php";
                 
         }
@@ -37,12 +39,17 @@ class Body{
                 exit();
             }
         }
+        else{
+            include_once "../src/views/view/principal.php";
+            unset($_SESSION['navegar']); /// es caso de que quieran realizar una 
+            // echo "<script>alert('algo salio mal')</script>";
+            }
     }
 }
 $objBody = new Body();
 if(!empty($_SESSION['navegar']) || isset($_SESSION['navegar'])){
     $navegar = $_SESSION['navegar'];
-    unset($_SESSION['navegar']);
+    // unset($_SESSION['navegar']);
     $objBody->navegar($navegar);
     unset($navegar);
 }else{
