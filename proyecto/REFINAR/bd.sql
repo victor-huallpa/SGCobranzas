@@ -203,3 +203,34 @@ ALTER TABLE `ReportOC` ADD FOREIGN KEY (`IdPersona`) REFERENCES `Usuarios` (`IdP
 SELECT p.Nombre, r.montoAdeudo, r.PDF, r.FechaReporte, r.HoraReporte from ReportOC r join Personal p on r.IdPersona = p.IdPersona where r.FechaReporte = "2024-05-31" and REchaReporte = "2024-06-01";
 SELECT p.Nombre, r.montoAdeudo, r.PDF, r.FechaReporte, r.HoraReporte FROM ReportOC r JOIN Personal p ON r.IdPersona = p.IdPersona  WHERE r.FechaReporte BETWEEN '2024-05-31' AND '2024-06-01';
 SELECT e.idEntidad, p.IdProveedor FROM Entidades e JOIN Proveedores p WHERE e.Entidad = '$nombreEntidad' AND p.Empresa = '$nombreProveedor';
+
+SELECT 
+    p.IdPersona, 
+    p.Nombre, 
+    p.Apellido, 
+    p.DNI, 
+    p.Celular, 
+    p.Correo, 
+    u.Usuario, 
+    u.Contrasenia, 
+    u.Privilegio, 
+    u.FechaCreacion
+FROM 
+    Personal p
+JOIN 
+    Usuarios u 
+ON 
+    p.IdPersona = u.IdPersona
+WHERE 
+    u.Usuario = 'nombre_a_buscar'
+    AND
+    u.Contrasenia = 'nombre_a_buscar';
+-- filtrador de consultas
+SELECT OC.idOC, OC.NumeroOC, E.Entidad, OC.Estado, OC.Fase
+FROM OrdenesCompra OC
+INNER JOIN Entidades E ON OC.idEntidad = E.idEntidad
+WHERE 
+    (OC.NumeroOC = :numeroOC OR :numeroOC IS NULL)
+    AND (E.Entidad = :entidad OR :entidad IS NULL)
+    AND (OC.Fase = :fase OR :fase IS NULL)
+    AND (OC.Estado = :estado OR :estado IS NULL);

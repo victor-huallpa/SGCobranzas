@@ -1,3 +1,7 @@
+<?php
+session_name('inicio_sesion');
+session_start();
+?>
 	<!-- Content page-->
 	<section class="full-box dashboard-contentPage">
 		<!-- NavBar -->
@@ -31,27 +35,32 @@
 									<div class="row">
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="DNI*" readonly>
+												<label class="control-label">Nombres</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][1])?>" readonly>
 											</div>
 										</div>
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="Nombres*" readonly>
+												<label class="control-label">Apellido</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][2])?>" readonly>
 											</div>
 										</div>
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="Apellidos*" readonly>
+												<label class="control-label">DNI</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][3])?>" readonly>
 											</div>
 										</div>
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="Celular*" readonly>
+												<label class="control-label">Celular</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][4])?>" readonly>
 											</div>
 										</div>
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="Direccion*" readonly>
+												<label class="control-label">Correo</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][5])?>" readonly>
 											</div>
 										</div>
 									</div>								
@@ -63,12 +72,14 @@
 									<div class="row">
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="Usuario*" readonly>
+												<label class="control-label">Usuario</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][6])?>" readonly>
 											</div>
 										</div>
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
-												<input type="text" class="form-control" value="Contraseña*" readonly>
+												<label class="control-label">Contraseña</label>
+												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][7])?>" readonly>
 											</div>
 										</div>
 

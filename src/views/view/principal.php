@@ -39,10 +39,6 @@ if (empty($_SESSION['mostrarOC']) && $_SESSION['mostrarOC'] != 'mostrarOC')
 			<?php
 				echo $_SESSION['mostrar_ov'];
 				unset($_SESSION['mostrar_ov	']);
-				// $objPrincipal->prepararOC();
-
-				// echo 'hola';
-				// include_once "../../controller/Cprincipal.php";
 			?>
 		</div>
 		<div class="container-fluid">

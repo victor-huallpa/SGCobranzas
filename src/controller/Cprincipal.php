@@ -26,7 +26,7 @@ class PrincipalC{
     public function prepararOC(){
         $datos = $this->solicitudOC();
         if($datos){
-            $_SESSION['mostrar_ov'] = '';
+        $_SESSION['mostrar_ov'] = '';
             foreach($datos[0] as $index => $fechaV){
                 $OCvencidas = $this->validarDias($fechaV);
                 if(isset($OCvencidas) && $OCvencidas > 0)//mostrar ordenes vecnidas
@@ -63,9 +63,9 @@ class PrincipalC{
         $_SESSION['mostrar_ov'] .= '
         <article class="full-box tile">
             <div class="full-box tile-title text-center text-titles text-uppercase">
-                ' . htmlspecialchars($entidad) . '
+                ' . htmlspecialchars($entidad['Entidad']) . '
             </div>
-            <embed src="' . $pdf . '" type="application/pdf" width="290" height="190">
+            <embed src="'. $pdf . '" type="application/pdf" width="290" height="190">
         </article>';
     }
 
@@ -75,11 +75,11 @@ class PrincipalC{
         $_SESSION['ultimos_r'] = '';
         if($reportes){
             foreach ($reportes as $item) {
-                $this->mostrar_ultimos_r($item);
+               echo  $this->mostrar_ultimos_r($item);
                 echo "<br>";
             }
-        } else {
-            throw new Exception("No se encontraron reportes de cobranzas para mostrar.");
+        }else {
+            $_SESSION['ultimos_r'] = "No se encontraron reportes de cobranzas para mostrar.";
         }
     }
     //mostrar los ultimos reportes generados por los usuarios
@@ -103,7 +103,7 @@ class PrincipalC{
     //solictur mostrar ultimos ultimos reportes realizados
     public function solicitarR(){
         $fecha_h = date("Y-m-d");
-        $fecha_a = date("Y-m-d", strtotime("-1 day ", strtotime($fecha_h)));
+        $fecha_a = date("Y-m-d", strtotime("-5 day ", strtotime($fecha_h)));
         $reporte = $this->objprincipalM->consulta_reportes($fecha_a, $fecha_h);
         return isset($reporte) ? $reporte : false;
     }

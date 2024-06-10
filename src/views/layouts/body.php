@@ -4,8 +4,7 @@ session_start();
 class Body{
     //incluir el ocntedino de acurdo a la accion de navegar
     public function navegar($navegar){
-        if($navegar === 'principal' ||
-        $navegar === 'datos_u')
+        if($navegar === 'principal')
         {
             include_once "../src/views/view/".$navegar.".php";
             include_once "../src/views/view/".$navegar.".php";
@@ -13,10 +12,11 @@ class Body{
         }
         elseif($navegar === 'registrar' ||
                 $navegar === 'modificar' ||
-                $navegar === 'generarR')//considerar que quien sea lo puede ver pero a la hora de generar tienen que pedir usuario
+                $navegar === 'generarR' ||
+                $navegar === 'datos_u')//considerar que quien sea lo puede ver pero a la hora de generar tienen que pedir usuario
         {
             if(!empty($navegar) && (($_SESSION['usuarioP'] === "ADMIN" || $_SESSION['usuarioP'] === "MASTER")))
-            {
+            {   
                 include_once "../src/views/view/".$navegar.".php";
             }
             else{
@@ -53,8 +53,8 @@ if(!empty($_SESSION['navegar']) || isset($_SESSION['navegar'])){
     $objBody->navegar($navegar);
     unset($navegar);
 }else{
-include_once "../src/views/view/principal.php";
-unset($_SESSION['navegar']); /// es caso de que quieran realizar una 
-// echo "<script>alert('algo salio mal')</script>";
+    include_once "../src/views/view/principal.php";
+    unset($_SESSION['navegar']); /// es caso de que quieran realizar una 
+    // echo "<script>alert('algo salio mal')</script>";
 }
 session_write_close();

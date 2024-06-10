@@ -108,11 +108,11 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
 						</li>
 					</ul>
 				</li>
-				<li>
+				<!-- <li>
 					<a href="#">
 						<i class="zmdi zmdi-book-image zmdi-hc-fw"></i> Catalogo
 					</a>
-				</li>
+				</li> -->
 			</ul>
 		</div>
 	</section>

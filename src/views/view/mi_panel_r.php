@@ -1,6 +1,6 @@
 <div class="col-sm-6 text-center" >
                     <div class="col-sm-12">
-                        <img src="assets/img/logoMp.png" alt="Mi Panel S.A.C." class="icon-size">
+                        <img src="resources/assets/icons/logoMp.png" alt="Mi Panel S.A.C." class="icon-size">
                     </div>
                     <div class="col-sm-12">
                         <h5 for=""> <strong> Mi Panel S.A.C.</strong></h5>
@@ -58,15 +58,10 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de Puno</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['COMPROMISO_MI PANEL S.A.C.'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right">Total Fase Compromiso: S/ 000.00</div>
+                                        <div class="text-right">Total Fase Compromiso: S/ <?php echo $_SESSION['COMPROMISOMI PANEL S.A.C.t'];?></div>
                                     </div>
                                 </div>
                             </div>
@@ -91,15 +86,10 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de Puno</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['DEVENGADO_MI PANEL S.A.C.'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right" >Total Fase Devengado: S/ 000.00</div>
+                                        <div class="text-right" >Total Fase Devengado: S/ <?php echo $_SESSION['DEVENGADOMI PANEL S.A.C.t'];?></div>
                                     </div>
                                 </div>
                             </div>
@@ -124,20 +114,16 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de San Roman</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['GIRADO_MI PANEL S.A.C.'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right">Total Fase Girado: S/ 000.00</div>
+                                        <div class="text-right">Total Fase Girado: S/ <?php echo $_SESSION['GIRADOMI PANEL S.A.C.t'];?></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="text-right"><strong>Total: S/ 000.00</strong></div>
+                        <div class="text-right"><strong>Total: S/ <?php echo $_SESSION['total_MI PANEL S.A.C.'];?></strong></div>
                     </div>
                 </div>
             </div>
+            <?php echo $_SESSION['COMPROMISO_MI PANEL S.A.C.'];?>

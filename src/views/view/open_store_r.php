@@ -54,20 +54,15 @@
                                                 <tr>
                                                     <th class="text-center">#</th>
                                                     <th class="text-center">N° OC</th>
-                                                    <th class="text-center">ENTIDAD CONTRATANTE</th>
+                                                    <th class="text-center">COMPROMISO CONTRATANTE</th>
                                                     <th class="text-center">MONTO</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de Puno</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['COMPROMISO_OPEN STORE S.A.C.'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right">Total Fase Compromiso: S/ 000.00</div>
+                                        <div class="text-right">Total Fase Compromiso: S/ <?php echo $_SESSION['COMPROMISOOPEN STORE S.A.C.t'];?></div>
                                     </div>
                                 </div>
                             </div>
@@ -92,15 +87,10 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de Puno</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['DEVENGADO_OPEN STORE S.A.C.'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right" >Total Fase Devengado: S/ 000.00</div>
+                                        <div class="text-right" >Total Fase Devengado: S/ <?php echo $_SESSION['DEVENGADOOPEN STORE S.A.C.t'];?></div>
                                     </div>
                                 </div>
                             </div>
@@ -125,20 +115,15 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de San Roman</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['GIRADO_OPEN STORE S.A.C.'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right">Total Fase Girado: S/ 000.00</div>
+                                        <div class="text-right">Total Fase Girado: S/ <?php echo $_SESSION['GIRADOOPEN STORE S.A.C.t']; ?></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="text-right"><strong>Total: S/ 000.00</strong></div>
+                        <div class="text-right"><strong>Total: s/ <?php echo $_SESSION['total_OPEN STORE S.A.C.'];?></strong></div>
                     </div>
                 </div>
             </div>

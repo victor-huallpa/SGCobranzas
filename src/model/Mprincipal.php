@@ -19,7 +19,7 @@ class PrincipalM{
             echo 'algo salio mal en la consulta de ordenes de compra: '.$e->getMessage();
         }
     }
-    //consultar la existencia de la entidad para mostrar
+    //consultar la existencia de la entidad para mostrar orden de compra vencidas
     public function seleccionarE($entidad){
         try{
             $sql = "SELECT Entidad FROM Entidades WHERE idEntidad = :id_entidad;";

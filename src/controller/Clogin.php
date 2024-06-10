@@ -32,7 +32,9 @@ class LoginC{
                isset($_POST['usuario']) && isset($_POST['passU'])){
                     $datos = $this->consultar();
                     if($datos){
-                        $this->acceso($datos);
+                        $_SESSION['datos_u'] = $datos;
+                        $datos_u = array($datos['Usuario'], $datos['Privilegio']);
+                        $this->acceso($datos_u);
                     }else{
                         $_SESSION['usuario']['user'] = $_POST['usuario'];
                         $_SESSION['usuario']['pass'] = $_POST['passU'];
@@ -63,14 +65,15 @@ class LoginC{
     private function consultar(){
         $datos = array("usuario" => $_POST["usuario"],
                         "contrasenia" => $_POST["passU"]);
-        $consulta = $this->objloginM->consultaU($datos);
-        return $consulta? $consulta = array($consulta['Usuario'], $consulta['Privilegio']): false;
+        $consulta = $this->objloginM->consultaUtwo($datos);
+        return $consulta? $consulta : false;
     }
     //dar acceso al usuario a contenido
     public function acceso($datos){
         $_SESSION['usuario'] = $datos[0];
         $_SESSION['usuarioP'] = $datos[1];
         header("location: /SGCobranzas/public/index.php");
+        header("location: /SGCobranzas/src/controller/Cregistrar_oc.php");
         exit();
     }
 }

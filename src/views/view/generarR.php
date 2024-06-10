@@ -1,3 +1,18 @@
+<?php
+session_name('inicio_sesion');
+session_start();
+if(isset($_SESSION['mensaje'])){
+	echo $_SESSION['mensaje'];
+}
+if (empty($_SESSION['generar_r']) && $_SESSION['generar_r'] != 'generar_r')
+{
+    $_SESSION['generar_r'] = 'generar_r';
+	header('location: ../src/controller/Cgenerar_r.php');
+}else{
+	// unset($_SESSION['generar_r']);
+}
+
+?>
 <!-- Content page-->
 <section class="full-box dashboard-contentPage">
         <!-- NavBar -->
@@ -8,11 +23,11 @@
                         ><i class="zmdi zmdi-more-vert"></i
                         ></a>
                     </li>
-                    <li>
+                    <!-- <li>
                         <a href="search.html" class="btn-search">
                         <i class="zmdi zmdi-search"></i>
                         </a>
-                    </li>
+                    </li> -->
                 </ul>   
             </nav>
     
@@ -48,7 +63,7 @@ if(isset($_GET['registros']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
         $_GET['registros'] === 'open_store_r' ||
         $_GET['registros'] === 'mi_panel_r'){
 
-            include_once $_GET['registros'] .".php";
+            include_once $_GET['registros'].".php";
         }
         else{
             include_once "reportes_general.php";
@@ -56,5 +71,9 @@ if(isset($_GET['registros']) && $_SERVER['REQUEST_METHOD'] === 'GET'){
 }
 else{
     include_once "reportes_general.php";
+    unset($_SESSION['mensaje']);
+    session_write_close();
 }
 ?>
+
+

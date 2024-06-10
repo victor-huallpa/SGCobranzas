@@ -27,7 +27,8 @@
                     <h1 class="tittle"> <strong>REPORTE DEL DÍA</strong></h1>
                     <h4 class="">ÓRDENES DE COMPRA</h4>
                     <h3 class="">N° GP-00001</label><br>
-                    <button class="btn btn-danger btn-raised">Generar Reporte</button>
+                    <a href="../src/controller/generar_pdf.php" target="_blank" rel="noopener noreferrer"><button  class="btn btn-danger btn-raised">Generar Reporte</button></a>
+                    
     
                 </div>    
     
@@ -47,11 +48,11 @@
                             </tr>
                             <tr>
                                 <th>Usuario:</th>
-                                <td>&nbsp;Juan Tito Perez</td>
+                                <td>&nbsp;<?php echo htmlspecialchars($_SESSION['usuario']) ?></td>
                             </tr>
                             <tr>
                                 <th>Fecha y Hora:</th>
-                                <td>&nbsp;30 de Mayo del 2024 / 10:00 a.m</td>
+                                <td>&nbsp;<?php echo date(' d F Y h:i A');?></td>
                             </tr>
                         </table>
                         <br>
@@ -75,15 +76,10 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de Puno</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                            <?php echo $_SESSION['COMPROMISO'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right">Total Fase Compromiso: S/ 000.00</div>
+                                        <div class="text-right">Total Fase Compromiso: S/ <?php echo $_SESSION['COMPROMISOt'];?></div>
                                     </div>
                                 </div>
                             </div>
@@ -108,15 +104,10 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de Puno</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                                <?php echo $_SESSION['DEVENGADO'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right" >Total Fase Devengado: S/ 000.00</div>
+                                        <div class="text-right" >Total Fase Devengado: S/ <?php echo $_SESSION['DEVENGADOt'];?></div>
                                     </div>
                                 </div>
                             </div>
@@ -141,20 +132,15 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>000345</td>
-                                                    <td>Municipalidad Provincial de San Roman</td>
-                                                    <td>S/ 600.00 </td>
-                                                </tr>
+                                            <?php echo $_SESSION['GIRADO'];?>
                                             </tbody>
                                         </table>
-                                        <div class="text-right">Total Fase Girado: S/ 000.00</div>
+                                        <div class="text-right">Total Fase Girado: S/ <?php echo $_SESSION['GIRADOt'];?></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="text-right"><strong>Total: S/ 000.00</strong></div>
+                        <div class="text-right"><strong>Total: S/ <?php echo $_SESSION['total'];?></strong></div>
                     </div>
                 </div>
             </div>
