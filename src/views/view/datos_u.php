@@ -79,12 +79,12 @@ session_start();
 										<div class="col-xs-12">
 											<div class="form-group label-floating">
 												<label class="control-label">Contraseña</label>
-												<input type="text" class="form-control" value="<?php echo htmlspecialchars($_SESSION['datos_u'][7])?>" readonly>
+												<input type="password" class="form-control" value="••••••••••••" readonly>
 											</div>
 										</div>
 
 										<div class="col-xs-12 text-center">
-											<img src="assets/img/perusis.jpeg" alt="Logo Perusis SAC" class="img-thumbnail">
+											<img src="./resources/assets/img/perusisw.png" alt="Logo Perusis SAC" class="img-thumbnail">
 										</div>
 									</div>
 								</div>

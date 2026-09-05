@@ -20,7 +20,7 @@ Contiene la información de los usuarios asociados a las personas.
 | IdPersona     | int          | NOT NULL, FOREIGN KEY (`IdPersona`) REFERENCES `Personas` (`IdPersona`) |
 | Usuario       | varchar(100) | NOT NULL                                       |
 | Contrasenia   | varchar(100) | NOT NULL                                       |
-| Privilegio   | varchar(20) | YES NULL                                       |
+| Privilegio    | varchar(20)  | YES NULL                                       |
 | FechaCreacion | date         | NOT NULL                                       |
 
 ## Tabla `OrdenesCompra`

@@ -1,5 +1,5 @@
 <?php
-include_once "../../config/dataBase.php";
+include_once __DIR__ . "/../../config/dataBase.php";
 class GenerarReporte{
     //propiedades
     private $connection;

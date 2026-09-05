@@ -1,5 +1,5 @@
 <?php
-include_once "../../config/dataBase.php";
+include_once __DIR__ . "/../../config/dataBase.php";
 class LoginM{
     //parametros
     private $connection;
@@ -21,35 +21,21 @@ class LoginM{
             p.Correo, 
             u.Usuario, 
             u.Contrasenia, 
-            u.Privilegio, 
+            u.Privilegio,
             u.FechaCreacion
         FROM
             Personal p
         JOIN
-            Usuarios u
-        ON
-            p.IdPersona = u.IdPersona
+            Usuarios u ON p.IdPersona = u.IdPersona
         WHERE
-            u.Usuario = :usuario
-            AND
-            u.Contrasenia = :contrasenia;
-        ";
+            u.Usuario = :usuario;";
+
             $consulta = $this->connection->prepare($sql);
-            // $consulta->bindParam(':usuario',$datos[0]);
-            // $consulta->bindParam(':contrasenia',$datos[1]);
             $consulta->bindParam(':usuario',$datos['usuario']);
-            $consulta->bindParam(':contrasenia',$datos['contrasenia']);
             $consulta->execute();
-            return $consulta->fetch();
-            // print_r($consulta->rowCount());
-            // return $consulta->rowCount();
+            return $consulta->fetch(PDO::FETCH_BOTH);
         }catch(PDOException $e){
         	echo "<script>alert('algo salio mal en la consulta')</script>";
         }
     }
 }
-$datos = ['mariag','password123'];
-$obj_login = new LoginM();
-$datos_devueltos = $obj_login->consultaUtwo($datos);
-print_r($datos_devueltos);
-echo ($datos_devueltos[8]);

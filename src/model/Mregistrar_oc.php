@@ -1,5 +1,5 @@
 <?php
-include_once "../../config/dataBase.php";
+include_once __DIR__ . "/../../config/dataBase.php";
 //clase modelo
 class RegistrarM{
     //propiedades
@@ -51,7 +51,7 @@ class RegistrarM{
         }
     }
     //insertar datos a orden de compra
-    private function insertarOC($datosOC){
+    public function insertarOC($datosOC){
         // print_r($datosOC);
         try{
             $sql = "INSERT INTO OrdenesCompra VALUES (NULL, :numeroOC, :idEntidad, :Estado, :Fase, :RegistroSIAF, :MontoAdeudo, :GuiaRemision, :Factura, :pdf, :fechaI, :fechV, :idProveedor, :descripcion);";

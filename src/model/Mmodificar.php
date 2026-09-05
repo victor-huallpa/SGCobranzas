@@ -1,21 +1,16 @@
 <?php
-include_once "../../config/dataBase.php";
+include_once __DIR__ . "/../../config/dataBase.php";
  class ModificarM{
-    //propiedades
     private $connection;
-
-    //constructor
 
     function __construct()
     {
         $this->connection = dataBase::startConection()->showConection();
     } 
-    //funcitones consulta
 
-    //consulta leecionionar datso de tabla para mostrar orden de compra
     public function seleccion_oc(){
         try{
-            $sql = "SELECT OC.idOC, OC.NumeroOC, E.Entidad, OC.RegistroSIAF, E.UnidadEjecutora, OC.Fase, OC.Estado, OC.MontoAdeudo
+            $sql = "SELECT OC.idOC, OC.NumeroOC, OC.idEntidad, OC.IdProveedor, E.Entidad, OC.RegistroSIAF, E.UnidadEjecutora, OC.Fase, OC.Estado, OC.MontoAdeudo, OC.FechaInterna, OC.FechaVencimiento, OC.GuiaRemision, OC.Factura, OC.Descripcion
             FROM OrdenesCompra OC
             INNER JOIN Entidades E ON OC.idEntidad = E.idEntidad
             ";
@@ -24,66 +19,83 @@ include_once "../../config/dataBase.php";
             $consulta = $consulta->fetchAll(PDO::FETCH_ASSOC);
             return isset($consulta)?$consulta:false;
         }catch(PDOException $e){
-            echo 'algo salio mal en la consulta de reportes a mostrar: '.$e->getMessage();
+            echo 'algo salio mal en la consulta de ordenes de compra: '.$e->getMessage();
         }
     }
 
-// Filtrador de ordenes de compra 
-public function filtrador_selecc($datosOC){
-    try {
-        $sql = "SELECT OC.idOC, OC.NumeroOC, E.Entidad, OC.RegistroSIAF, E.UnidadEjecutora, OC.Fase, OC.Estado, OC.MontoAdeudo
-                FROM OrdenesCompra OC
-                INNER JOIN Entidades E ON OC.idEntidad = E.idEntidad
-                WHERE 
-                    (:numeroOC IS NULL OR OC.NumeroOC = :numeroOC)
-                    AND (:entidad IS NULL OR E.Entidad = :entidad)
-                    AND (:fase IS NULL OR OC.Fase = :fase)
-                    AND (:estado IS NULL OR OC.Estado = :estado);";
-
-        $consulta = $this->connection->prepare($sql);
-        
-        $consulta->bindValue(':numeroOC', $datosOC[0], PDO::PARAM_INT);
-        $consulta->bindValue(':entidad', $datosOC[1], PDO::PARAM_STR);
-        $consulta->bindValue(':fase', $datosOC[2], PDO::PARAM_STR);
-        $consulta->bindValue(':estado', $datosOC[3], PDO::PARAM_STR);       // Ejecutar la consulta
-        $consulta->execute();
-
-        // Obtener los resultados
-        $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
-        return $resultado ? $resultado : false;
-
-        } catch(PDOException $e) {
-            echo 'Algo salió mal en la consulta de reportes a mostrar: ' . $e->getMessage();
-        }
-    }
-    //actualizar la orden de compra
-    public function updateOrder($idOC, $newFase, $newEstado) {
+    public function listarEntidades() {
         try {
-            $sql = "UPDATE OrdenesCompra SET Fase = :fase, Estado = :estado WHERE idOC = :idOC";
-            $consulta = $this->connection->prepare($sql);
-            $consulta->bindParam(':fase', $newFase);
-            $consulta->bindParam(':estado', $newEstado);
+            $stmt = $this->connection->prepare("SELECT idEntidad, Entidad FROM Entidades");
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return [];
+        }
+    }
+
+    public function listarProveedores() {
+        try {
+            $stmt = $this->connection->prepare("SELECT IdProveedor, Empresa FROM Proveedores");
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return [];
+        }
+    }
+
+    public function updateFullOrder($idOC, $datos, $pdfContent = null) {
+        try {
+            if ($pdfContent !== null) {
+                $sql = "UPDATE OrdenesCompra SET 
+                        NumeroOC = :numeroOC, 
+                        idEntidad = :idEntidad,
+                        IdProveedor = :idProveedor,
+                        RegistroSIAF = :registroSIAF, 
+                        MontoAdeudo = :montoAdeudo, 
+                        GuiaRemision = :guiaRemision, 
+                        Factura = :factura, 
+                        Fase = :fase, 
+                        Estado = :estado, 
+                        FechaInterna = :fechaInterna,
+                        FechaVencimiento = :fechaVencimiento,
+                        Descripcion = :descripcion,
+                        PDF = :pdf 
+                        WHERE idOC = :idOC";
+                $consulta = $this->connection->prepare($sql);
+                $consulta->bindParam(':pdf', $pdfContent, PDO::PARAM_LOB);
+            } else {
+                $sql = "UPDATE OrdenesCompra SET 
+                        NumeroOC = :numeroOC, 
+                        idEntidad = :idEntidad,
+                        IdProveedor = :idProveedor,
+                        RegistroSIAF = :registroSIAF, 
+                        MontoAdeudo = :montoAdeudo, 
+                        GuiaRemision = :guiaRemision, 
+                        Factura = :factura, 
+                        Fase = :fase, 
+                        Estado = :estado, 
+                        FechaInterna = :fechaInterna,
+                        FechaVencimiento = :fechaVencimiento,
+                        Descripcion = :descripcion 
+                        WHERE idOC = :idOC";
+                $consulta = $this->connection->prepare($sql);
+            }
+            $consulta->bindParam(':numeroOC', $datos['numeroOC'], PDO::PARAM_INT);
+            $consulta->bindParam(':idEntidad', $datos['idEntidad'], PDO::PARAM_INT);
+            $consulta->bindParam(':idProveedor', $datos['idProveedor'], PDO::PARAM_INT);
+            $consulta->bindParam(':registroSIAF', $datos['registroSIAF']);
+            $consulta->bindParam(':montoAdeudo', $datos['montoAdeudo']);
+            $consulta->bindParam(':guiaRemision', $datos['guiaRemision']);
+            $consulta->bindParam(':factura', $datos['factura']);
+            $consulta->bindParam(':fase', $datos['fase']);
+            $consulta->bindParam(':estado', $datos['estado']);
+            $consulta->bindParam(':fechaInterna', $datos['fechaInterna']);
+            $consulta->bindParam(':fechaVencimiento', $datos['fechaVencimiento']);
+            $consulta->bindParam(':descripcion', $datos['descripcion']);
             $consulta->bindParam(':idOC', $idOC, PDO::PARAM_INT);
             return $consulta->execute();
-            
         } catch (PDOException $e) {
-            echo 'Error al actualizar la orden de compra: ' . $e->getMessage();
-            return false;
-        }
-    }
-    //mostrar pdf de laorden de compra
-    public function pdf_oc($id_oc){
-        try {
-            $sql = "SELECT E.Entidad, OC.PDF
-            FROM OrdenesCompra OC
-            INNER JOIN Entidades E ON OC.idEntidad = E.idEntidad
-            WHERE OC.idOC = :idOC";
-            $consulta = $this->connection->prepare($sql);
-            $consulta->bindParam(':idOC', $id_oc, PDO::PARAM_INT);
-            $consulta->execute();
-            return $consulta->fetch(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {
-            echo 'Error al actualizar la orden de compra: ' . $e->getMessage();
+            error_log('Error al actualizar completamente la orden de compra: ' . $e->getMessage());
             return false;
         }
     }

@@ -51,29 +51,25 @@ class registrarC{
                     $datos = [$_POST, $ids,$fecha_v, $pdf[0]]; 
                     $velidar_insersion = $this->insertar_oc($datos);
                     if(!empty($velidar_insersion)){
-                        $id_persona = $_SESSION['datos_u'][0];
-                        $fecha_r = date('y-m-d');
+                        $id_persona = isset($_SESSION['datos_u']['IdPersona']) ? $_SESSION['datos_u']['IdPersona'] : (isset($_SESSION['datos_u'][0]) ? $_SESSION['datos_u'][0] : 1);
+                        $fecha_r = date('Y-m-d');
                         $datos_regsitro = [$velidar_insersion, $id_persona, $fecha_r];
-                        print_r($datos_regsitro);
                         $insertacion = $this->obj_registro_m->insertar_registro($datos_regsitro);
                         if(!empty($insertacion)){
                             $_SESSION['mensaje'] = "<script>alert('Registro de orden de compra correcto.')</script>";
-                            echo $_SESSION['mensaje'];
                             header('location: ../../public/index.php');
                             exit();
                         }else{
-                            $_SESSION['mensaje'] = "<script>alert('Algo salio mal.')</script>";
-                            echo $_SESSION['mensaje'];
+                            $_SESSION['mensaje'] = "<script>alert('Algo salio mal en el registro de auditoría.')</script>";
+                            header('location: ../../public/index.php');
                             exit();
                         }
-                   
                     }
                     else{
                         $_SESSION['vacio'] = $campos_vacios;
                         $_SESSION['llenos'] = $campos_llenos;
                         $_SESSION['llenos']['observacionOC'] = $_POST['observacionOC'];
-                        $_SESSION['mensaje'] = "<script>alert('la orden de compra ya existe verifique la guia, numero factura, numero de orden de compra o siaf.')</script>";
-                        echo $_SESSION['mensaje'];
+                        $_SESSION['mensaje'] = "<script>alert('Error al insertar la orden de compra en la base de datos.')</script>";
                         header('location: ../../public/index.php');
                         exit();
                     }
@@ -100,7 +96,7 @@ class registrarC{
     }
     //validar datos a insertar
     private function insertar_oc($datos){
-        $insertar = $this->obj_registro_m->validar_orden($datos);
+        $insertar = $this->obj_registro_m->insertarOC($datos);
         return $insertar;
     }
     //validar pdf para insertar

@@ -1,8 +1,7 @@
 <?php
-//header
-include_once '../src/views/layouts/header.php';
+//head
+include_once '../src/views/include/head.php';
 //body
-include_once '../src/views/layouts/body.php';
-//footer
-include_once '../src/views/layouts/footer.php';
+include_once '../src/views/include/body.php';
+
 

@@ -23,7 +23,7 @@ $(document).ready(function(){
 			confirmButtonText: '<i class="zmdi zmdi-run"></i> Si, Salir!',
 			cancelButtonText: '<i class="zmdi zmdi-close-circle"></i> No, Cancelar!'
 		}).then(function () {
-			window.location.href="index.html";
+			window.location.href="../src/controller/closeSession.php?accion=salir";
 		});
 	});
 	$('.btn-deleteu-system').on('click', function(e){
