@@ -1,0 +1,229 @@
+	<!-- Content page-->
+	<section class="full-box dashboard-contentPage">
+		<!-- NavBar -->
+		<nav class="full-box dashboard-Navbar">
+			<ul class="full-box list-unstyled text-right">
+				<li class="pull-left">
+					<a href="#!" class="btn-menu-dashboard"><i class="zmdi zmdi-more-vert"></i></a>
+				</li>
+				<li>
+					<a href="search.html" class="btn-search">
+						<i class="zmdi zmdi-search"></i>
+					</a>
+				</li>
+			</ul>
+		</nav>
+		<!-- Content page -->
+		<div class="container-fluid">
+			<div class="page-header">
+				<h1 class="text-titles"><i class="zmdi zmdi-balance zmdi-hc-fw"></i> Administración <small>ENTIDADES</small></h1>
+			</div>
+		</div>
+
+		<div class="container-fluid">
+			<ul class="breadcrumb breadcrumb-tabs">
+				<li>
+					<button type="button" class="btn btn-danger" data-toggle="modal" data-target="#agregarEnt">
+						<i class="zmdi zmdi-floppy"></i> &nbsp;&nbsp;
+						AGREGAR NUEVA ENTIDAD
+					</button>
+				</li>
+			</ul>
+		</div>
+
+		<!-- panel lista de empresas -->
+		<div class="container-fluid">
+			<div class="panel panel-danger">
+				<div class="panel-heading">
+					<h3 class="panel-title"><i class="zmdi zmdi-format-list-bulleted"></i> &nbsp; LISTA DE ENTIDADES</h3>
+				</div>
+				<div class="panel-body">
+					<div class="table-responsive">
+						<table class="table table-hover text-center" id="lista">
+							<thead>
+								<tr>
+									<th class="text-center">#</th>
+									<th class="text-center">RUC</th>
+									<th class="text-center">NOMBRE DE LA ENTIDAD</th>
+									<th class="text-center">UND EJECUTORA</th>
+									<th class="text-center">DIRECCION</th>
+									<th class="text-center">NOMBRE Y APELLIDOS JEFE</th>
+									<th class="text-center">CELULAR JEFE</th>
+									<th class="text-center">ACTUALIZAR</th>
+									<th class="text-center">ELIMINAR</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>1</td>
+									<td>20448111971</td>
+									<td>Municipalidad Provincial de Puno</td>
+									<td>131089</td>
+									<td>Jr. Moquegua N°180 Puno-Puno-Puno</td>
+									<td> Rainer Alexander Calsin Zapana</td>
+									<td>987465342</td>
+									<td>
+										<button type="button" class="btn btn-success btn-raised btn-sm" data-toggle="modal" data-target="#actualizarEnt">
+											<i class="zmdi zmdi-refresh"></i>
+										</button>
+									</td>
+									<td>
+										<button type="submit" class="btn btn-danger btn-raised btn-sm btn-delete-system">
+											<i class="zmdi zmdi-delete"></i>
+										</button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</section>
+	<!--VENTANA EMERGENTE AGREGAR ENTIDAD-->
+	<div class="modal fade" id="agregarEnt" tabindex="-1" aria-labelledby="agregar" aria-hidden="true">		
+		<!-- Panel nueva entidad -->
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="panel panel-danger">
+					<div class="panel-heading">
+						<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ENTIDAD</h3>
+					</div>
+					<div class="panel-body">
+						<form>
+							<!-- DATOS ENTIDAD-->
+							<fieldset>
+								<legend><i class="zmdi zmdi-labels"></i> &nbsp; Complete los Datos</legend>
+								<div class="container-fluid">
+									<div class="row">
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label class="control-label">Nombre Entidad</label>
+												<div class="form-group label-floating">
+													<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,60}" class="form-control" type="text" name="entidad" maxlength="60">
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label class="control-label">Unidad Ejecutora</label>
+												<div class="form-group label-floating">
+													<input class="form-control" type="number" name="undejecutora" max="11">
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label class="control-label">RUC</label>
+												<div class="form-group label-floating">
+													<input class="form-control" type="number" name="ruc" max="11" >
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label class="control-label">Direccion</label>
+												<div class="form-group label-floating">
+													<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="direccionentidad" maxlength="30">
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label class="control-label">Nombres y Apellidos Jefe de Almacen</label>
+												<div class="form-group label-floating">
+													<input pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,30}" class="form-control" type="text" name="nombreJA" maxlength="30">
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<label class="control-label">Celular Jefe de Almacen</label>
+												<div class="form-group label-floating">
+													<input class="form-control" type="number" name="celularJE" min="1" max="9">
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</fieldset>
+							<p class="text-center" style="margin-top: 20px;">
+								<button type="submit" class="btn btn-danger btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> CREAR NUEVA ENTIDAD</button>
+							</p>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--VENTANA EMERGENTE ACTUALIZAR ENTIDAD-->
+	<div class="modal fade" id="actualizarEnt" tabindex="-1" aria-labelledby="actualizar" aria-hidden="true">		
+		<!-- Panel nueva entidad -->
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="panel panel-danger">
+					<div class="panel-heading">
+						<h3 class="panel-title"><i class="zmdi zmdi-plus"></i> &nbsp; NUEVA ENTIDAD</h3>
+					</div>
+					<div class="panel-body">
+						<form>
+							<!-- DATOS ENTIDAD-->
+							<fieldset>
+								<legend><i class="zmdi zmdi-labels"></i> &nbsp; Complete los Datos</legend>
+								<div class="container-fluid">
+									<div class="row">
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<div class="form-group">
+													<input type="text" class="form-control" value="Nombre Entidad*" readonly>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<div class="form-group">
+													<input type="numbre" class="form-control" value="Unidad Ejecutora*" readonly>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<div class="form-group">
+													<input type="text" class="form-control" value="RUC*" readonly>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<div class="form-group">
+													<input type="text" class="form-control" value="Direccion*" readonly>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<div class="form-group">
+													<input type="text" class="form-control" value="Nombres y Apellidos Jefe*" readonly>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<div class="form-group label-floating">
+												<div class="form-group">
+													<input type="text" class="form-control" value="Celular Jefe*" readonly>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</fieldset>
+							<p class="text-center" style="margin-top: 20px;">
+								<button type="submit" class="btn btn-danger btn-raised btn-sm"><i class="zmdi zmdi-floppy"></i> ACTUALIZAR</button>
+							</p>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>

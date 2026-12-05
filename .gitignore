@@ -1,0 +1,36 @@
+# Environment files
+.env
+
+# Dependencies / Composer
+/src/dompdf/vendor/
+/vendor/
+
+# Archives / Zips
+*.zip
+*.tar.gz
+*.rar
+
+# IDE / Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs & Temporary files
+*.log
+tmp/
+temp/
+session/
+sessions/
